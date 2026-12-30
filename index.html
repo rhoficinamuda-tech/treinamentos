@@ -51,7 +51,7 @@ a.b{display:inline-flex;align-items:center;text-decoration:none}.ac{display:flex
 .it{position:relative;display:flex;flex-direction:column;gap:8px}.it .re{flex:1;width:100%}.re .no{position:absolute;right:26px;top:22px;font:400 74px/1 "Bebas Neue",Impact,sans-serif;opacity:.9}.re small{font-size:14px;font-weight:700}
 .rf{background:none;border:0;min-height:44px;text-align:left;padding:4px 6px;font-size:15px;text-decoration:underline;font-weight:600;color:var(--mar)}
 .ce{margin-top:18px;border-radius:22px;background:var(--cl);padding:28px;display:grid;gap:14px}.ce.ok{background:var(--our)}.ce h3{font-size:34px;color:var(--mar)}.ce .pr{height:12px;border-radius:6px;background:#d9d2c8;overflow:hidden}.ce .pr i{display:block;height:100%;background:var(--mus)}.ce a.b{justify-self:start;background:var(--mar);color:#fff}
-.pg.gerentes .it:not(:has(.rf))::after{content:'';height:44px}@media(min-width:900px){.pg.gerentes .gr{grid-template-columns:repeat(3,1fr)}}
+.pg.gerentes .it:not(:has(.rf))::after{content:'';height:44px}@media(min-width:900px){.pg.gerentes .gr,.pg.vendedoras .gr{grid-template-columns:repeat(3,1fr)}}
 footer{background:var(--mar);color:#fff;padding:26px 0;font-size:15px}
 .ou{margin-bottom:64px}.ou h2{margin-bottom:18px}
 </style>
@@ -63,20 +63,20 @@ dialog{border:0;border-radius:24px;padding:32px;width:min(480px,calc(100vw - 32p
 </style>
 <div id="sala" hidden><div><button id="sai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3Z" fill="currentColor"/></svg>Página inicial</button><b id="st"></b></div></div>
 <dialog id="dq"><form method="dialog" id="fq"><h2>Quem vai aprender hoje?</h2><p>Seu nome completo vai no pedido do certificado.</p><label>Nome completo<input id="nome" required minlength="5" maxlength="90" autocomplete="name"></label><div class="a"><button class="b" type="submit">Entrar</button><button class="b s" type="button" id="fe">Agora não</button></div></form></dialog>
-<script src="catalogo.js?v=202612301032"></script>
+<script src="catalogo.js?v=202612301042"></script>
 <script>
 {
 const $=i=>document.getElementById(i),le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},poe=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),marca=n=>n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-');
 let pes=le('muda-pessoa-v1'),prog=le('muda-oficina-v1')||{},filtro='',alvo='';
 const meu=()=>pes?prog[marca(pes.nome)]||{}:{};
-const PROGS=[['gerentes','Programa Gerentes de Loja','Nove treinamentos para gerentes e subgerentes. Faça em qualquer ordem: pule, volte e continue quando puder.'],['novo','Primeira Liderança','Oito treinamentos para quem acabou de assumir uma equipe. Também em qualquer ordem.']];
-const FIL=[['','Todos'],['todos','Para toda a equipe'],['gerentes','Gerentes de Loja'],['novo','Primeira Liderança'],['lider','Lideranças'],['loja','Equipe de loja'],['seg','Segurança']];
+const PROGS=[['gerentes','Programa Gerentes de Loja','Nove treinamentos para gerentes e subgerentes. Faça em qualquer ordem: pule, volte e continue quando puder.'],['vendedoras','Trilha de Vendedoras','Seis treinamentos para quem atende e vende. Comece por onde quiser: todos estão abertos.'],['novo','Primeira Liderança','Oito treinamentos para quem acabou de assumir uma equipe. Também em qualquer ordem.']];
+const FIL=[['','Todos'],['todos','Para toda a equipe'],['gerentes','Gerentes de Loja'],['vendedoras','Vendedoras'],['novo','Primeira Liderança'],['lider','Lideranças'],['loja','Equipe de loja'],['seg','Segurança']];
 const cor=c=>/f1b241|acb586|b99678/.test(c)?'es':'';
 const nomeC=c=>c.n.replace(/esenvol/,'esen&shy;vol').replace('formacional','forma&shy;cional').replace('conhecimento','conheci&shy;mento');
 const cartao=(c,m)=>{const s=m[c.id];return`<button class="re ${cor(c.cor)}" data-c="${c.id}" style="background:${c.cor};${cor(c.cor)?'color:var(--ink)':''}">${c.o?`<span class="no" aria-hidden="true">${c.o}</span>`:''}<svg viewBox="${c.vb}" aria-hidden="true">${c.svg}</svg>${c.o?`<small>Treinamento ${c.o}</small>`:''}<h3>${nomeC(c)}</h3><p>${c.d}</p><span class="ti">${s?s.fim?'Concluído':'Em andamento, '+Math.round(s.p*100)+'%':c.ti}</span>${s?`<span class="pr"><i style="width:${s.fim?100:s.p*100}%"></i></span>`:''}</button>`};
 /* certificado único: só libera quando todos os treinamentos do programa estiverem concluídos */
-const cert=(g,l,m)=>{const f=l.filter(c=>!(m[c.id]&&m[c.id].fim)),n=l.length-f.length;if(!f.length){const t=`Olá, RH! Concluí os ${l.length} treinamentos do ${g[1].startsWith('Programa')?g[1]:'programa '+g[1]}, da Oficina Muda.\n\nNome completo: ${pes.nome}\nData: ${new Date().toLocaleDateString('pt-BR')}\n\nGostaria de solicitar o meu certificado. Agradeço desde já!`;return`<div class="ce ok"><h3>Parabéns! Programa concluído</h3><p>Você terminou os ${l.length} treinamentos. Peça agora o seu certificado ao RH.</p><a class="b" target="_blank" rel="noopener" href="https://wa.me/5521967602566?text=${encodeURIComponent(t)}">Pedir meu certificado no WhatsApp</a></div>`}
+const cert=(g,l,m)=>{const f=l.filter(c=>!(m[c.id]&&m[c.id].fim)),n=l.length-f.length;if(!f.length){const t=`Olá, RH! Concluí os ${l.length} treinamentos ${g[1].startsWith('Programa')?'do '+g[1]:g[1].startsWith('Trilha')?'da '+g[1]:'do programa '+g[1]}, da Oficina Muda.\n\nNome completo: ${pes.nome}\nData: ${new Date().toLocaleDateString('pt-BR')}\n\nGostaria de solicitar o meu certificado. Agradeço desde já!`;return`<div class="ce ok"><h3>Parabéns! Programa concluído</h3><p>Você terminou os ${l.length} treinamentos. Peça agora o seu certificado ao RH.</p><a class="b" target="_blank" rel="noopener" href="https://wa.me/5521967602566?text=${encodeURIComponent(t)}">Pedir meu certificado no WhatsApp</a></div>`}
  return`<div class="ce"><h3>Certificado: ${n} de ${l.length} concluídos</h3><div class="pr"><i style="width:${n/l.length*100}%"></i></div><p>${n?`Faltam: ${f.map(c=>c.o).join(', ').replace(/, (\d)$/,' e $1')}. `:''}O pedido do certificado aparece aqui quando os ${l.length} estiverem concluídos, na ordem que você preferir.</p></div>`};
 const pinta=()=>{const m=meu(),q=marca($('busca').value).replace(/^-|-$/g,'');
  $('quem').innerHTML=pes?`<span>Participante: <b>${esc(pes.nome)}</b></span><button id="tro">Trocar participante</button>`:'';
@@ -88,7 +88,7 @@ const pinta=()=>{const m=meu(),q=marca($('busca').value).replace(/^-|-$/g,'');
  $('gr').innerHTML=h||'<p class="va">Nenhum treinamento com esse tema. Tente outra palavra ou outro filtro.</p>'};
 /* cada treinamento abre pelo endereço, como #coleta. Assim o botão voltar do celular retorna ao mural */
 let fr=null;const fecha=()=>{if(fr){fr.remove();fr=null}$('sala').hidden=true;document.body.style.overflow='';pinta()};
-const rota=()=>{const id=location.hash.slice(1);if(id==='gerentes'||id==='primeira-lideranca'){filtro=id==='gerentes'?id:'novo';fecha();return $('lista').scrollIntoView()}const c=CATALOGO.find(x=>x.id===id);if(!c)return fecha();if(!pes){alvo=id;pede();return}
+const rota=()=>{const id=location.hash.slice(1);if(['gerentes','vendedoras','primeira-lideranca'].includes(id)){filtro=id==='primeira-lideranca'?'novo':id;fecha();return $('lista').scrollIntoView()}const c=CATALOGO.find(x=>x.id===id);if(!c)return fecha();if(!pes){alvo=id;pede();return}
  if(fr)fr.remove();fr=document.createElement('iframe');fr.title=c.n;fr.allow='fullscreen; clipboard-write';fr.src=c.src;$('sala').append(fr);$('st').textContent=c.n;$('sala').hidden=false;document.body.style.overflow='hidden';fr.focus()};
 const abre=id=>{if(location.hash==='#'+id)rota();else location.hash=id};
 const sair=()=>{history.replaceState(null,'',location.pathname+location.search);fecha()};
