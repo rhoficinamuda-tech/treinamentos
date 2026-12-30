@@ -374,3 +374,4 @@ for(const [k,v] of Object.entries({
 ]
 ]
 }))v.forEach((h,i)=>CURSOS[k].F[i].h=h);
+CURSOS.nr05.ch=8;
