@@ -1,7 +1,7 @@
 /* Motor dos jogos: lê CURSOS[ID] e monta caminho, fases, desafios, prova e pedido de certificado */
 {
 /* WhatsApp do RH: altere aqui se mudar */
-const WHATS='5521967456124';
+const WHATS='5521967602566';
 const C=CURSOS[ID],FASES=C.F,PROVA=C.P,N=FASES.length,Q=PROVA.length;
 const LOGO=IMG.logo,FOTO1=IMG[C.ft],FOTO2=C.ft==='tecidos'?IMG.palma:IMG.tecidos;
 const MINIMO=C.min||Math.ceil(Q*.7); /* acertos para aprovação na prova */
