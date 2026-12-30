@@ -64,15 +64,15 @@ dialog{border:0;border-radius:24px;padding:32px;width:min(480px,calc(100vw - 32p
 </style>
 <div id="sala" hidden><div><button id="sai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3Z" fill="currentColor"/></svg>Página inicial</button><b id="st"></b></div></div>
 <dialog id="dq"><form method="dialog" id="fq"><h2>Quem vai aprender hoje?</h2><p>Seu nome completo vai no pedido do certificado.</p><label>Nome completo<input id="nome" required minlength="5" maxlength="90" autocomplete="name"></label><div class="a"><button class="b" type="submit">Entrar</button><button class="b s" type="button" id="fe">Agora não</button></div></form></dialog>
-<script src="catalogo.js?v=202612301125"></script>
+<script src="catalogo.js?v=202612301154"></script>
 <script>
 {
 const $=i=>document.getElementById(i),le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},poe=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),marca=n=>n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-');
 let pes=le('muda-pessoa-v1'),prog=le('muda-oficina-v1')||{},filtro='',alvo='';
 const meu=()=>pes?prog[marca(pes.nome)]||{}:{};
-const PROGS=[['gerentes','Programa Gerentes de Loja','Nove treinamentos para gerentes e subgerentes. Faça em qualquer ordem: pule, volte e continue quando puder.'],['vendedoras','Trilha Equipe de Loja e Vendedoras','Seis treinamentos para quem atende e vende. Comece por onde quiser: todos estão abertos.'],['fiscais','Trilha de Operadores Fiscais','Oito treinamentos: a integração, a abordagem, a postura em loja, o cuidado com os processos e o respeito às pessoas. Todos abertos, em qualquer ordem.'],['logistica','Trilha de Logística','Doze treinamentos curtos, do recebimento à entrega. Todos abertos, em qualquer ordem.'],['novo','Primeira Liderança','Oito treinamentos para quem acabou de assumir uma equipe. Também em qualquer ordem.']];
-const FIL=[['','Todos'],['todos','Para toda a equipe'],['gerentes','Gerentes de Loja'],['vendedoras','Equipe de Loja e Vendedoras'],['fiscais','Operadores Fiscais'],['logistica','Logística'],['novo','Primeira Liderança'],['lider','Lideranças'],['seg','Segurança']];
+const PROGS=[['gerentes','Programa Gerentes de Loja','Nove treinamentos para gerentes e subgerentes. Faça em qualquer ordem: pule, volte e continue quando puder.'],['vendedoras','Trilha Equipe de Loja e Vendedoras','Seis treinamentos para quem atende e vende. Comece por onde quiser: todos estão abertos.'],['fiscais','Trilha de Operadores Fiscais','Oito treinamentos: a integração, a abordagem, a postura em loja, o cuidado com os processos e o respeito às pessoas. Todos abertos, em qualquer ordem.'],['logistica','Trilha de Logística','Doze treinamentos curtos, do recebimento à entrega. Todos abertos, em qualquer ordem.'],['compras','Trilha de Compras','Dez treinamentos, do pedido ao contrato: planejar, cotar, negociar, escolher fornecedores e comprar com responsabilidade. Todos abertos: comece por onde quiser.'],['novo','Primeira Liderança','Oito treinamentos para quem acabou de assumir uma equipe. Também em qualquer ordem.']];
+const FIL=[['','Todos'],['todos','Para toda a equipe'],['gerentes','Gerentes de Loja'],['vendedoras','Equipe de Loja e Vendedoras'],['fiscais','Operadores Fiscais'],['logistica','Logística'],['compras','Compras'],['novo','Primeira Liderança'],['lider','Lideranças'],['seg','Segurança']];
 const hr=h=>Math.floor(h)+'h'+(h%1?'30':''),soma=l=>l.reduce((s,c)=>s+c.h,0);
 $('hs').textContent=`+ ${Math.floor(soma(CATALOGO)/5)*5}h de conteúdo`;
 const cor=c=>/f1b241|acb586|b99678/.test(c)?'es':'';
@@ -94,7 +94,7 @@ const pinta=()=>{const m=meu(),q=marca($('busca').value).replace(/^-|-$/g,'');
  $('gr').innerHTML=h||'<p class="va">Nenhum treinamento com esse tema. Tente outra palavra ou outro filtro.</p>'};
 /* cada treinamento abre pelo endereço, como #coleta. Assim o botão voltar do celular retorna ao mural */
 let fr=null;const fecha=()=>{if(fr){fr.remove();fr=null}$('sala').hidden=true;document.body.style.overflow='';pinta()};
-const rota=()=>{const id=location.hash.slice(1);if(['gerentes','vendedoras','fiscais','logistica','primeira-lideranca'].includes(id)){filtro=id==='primeira-lideranca'?'novo':id;fecha();return $('lista').scrollIntoView()}const c=CATALOGO.find(x=>x.id===id);if(!c)return fecha();if(!pes){alvo=id;pede();return}
+const rota=()=>{const id=location.hash.slice(1);if(['gerentes','vendedoras','fiscais','logistica','compras','primeira-lideranca'].includes(id)){filtro=id==='primeira-lideranca'?'novo':id;fecha();return $('lista').scrollIntoView()}const c=CATALOGO.find(x=>x.id===id);if(!c)return fecha();if(!pes){alvo=id;pede();return}
  if(fr)fr.remove();fr=document.createElement('iframe');fr.title=c.n;fr.allow='fullscreen; clipboard-write';fr.src=c.src;$('sala').append(fr);$('st').textContent=c.n;$('sala').hidden=false;document.body.style.overflow='hidden';fr.focus()};
 const abre=id=>{if(location.hash==='#'+id)rota();else location.hash=id};
 const sair=()=>{history.replaceState(null,'',location.pathname+location.search);fecha()};
