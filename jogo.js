@@ -3,7 +3,7 @@
 /* WhatsApp do RH: altere aqui se mudar */
 const WHATS='5521967602566';
 const C=CURSOS[ID],FASES=C.F,PROVA=C.obrig||C.P.length<6?C.P:(p=>{const s=[...new Set(p.map(q=>q[3]))].map(f=>p.findIndex(q=>q[3]===f));s.push(p.map((_,k)=>k).filter(k=>!s.includes(k)).pop());return s.sort((a,b)=>a-b).map(k=>p[k])})(C.P),PV=C.obrig?'Prova final':'Revisão final',N=FASES.length,Q=PROVA.length;
-const LOGO=IMG.logo,FOTO1=IMG[C.ft],FOTO2=C.ft==='tecidos'?IMG.palma:IMG.tecidos;
+const LOGO=IMG.logo,FOTO1=C.ft==='tecidos'&&IMG.home||IMG[C.ft],FOTO2=C.ft==='tecidos'?IMG.palma:IMG.tecidos;
 const MINIMO=C.min||Math.ceil(Q*.7); /* acertos para aprovação na prova */
 /* ===== cenas do caça ao risco ===== */
 const cx=(x,y,w,h,c='#b99678')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}"/><path d="M${x+w*.4} ${y}h${w*.2}v${h*.35}h${-w*.2}Z" fill="#fff" opacity=".5"/>`;
