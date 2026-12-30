@@ -63,14 +63,14 @@ dialog{border:0;border-radius:24px;padding:32px;width:min(480px,calc(100vw - 32p
 </style>
 <div id="sala" hidden><div><button id="sai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3Z" fill="currentColor"/></svg>Página inicial</button><b id="st"></b></div></div>
 <dialog id="dq"><form method="dialog" id="fq"><h2>Quem vai aprender hoje?</h2><p>Seu nome completo vai no pedido do certificado.</p><label>Nome completo<input id="nome" required minlength="5" maxlength="90" autocomplete="name"></label><div class="a"><button class="b" type="submit">Entrar</button><button class="b s" type="button" id="fe">Agora não</button></div></form></dialog>
-<script src="catalogo.js?v=202612301105"></script>
+<script src="catalogo.js?v=202612301111"></script>
 <script>
 {
 const $=i=>document.getElementById(i),le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},poe=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),marca=n=>n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-');
 let pes=le('muda-pessoa-v1'),prog=le('muda-oficina-v1')||{},filtro='',alvo='';
 const meu=()=>pes?prog[marca(pes.nome)]||{}:{};
-const PROGS=[['gerentes','Programa Gerentes de Loja','Nove treinamentos para gerentes e subgerentes. Faça em qualquer ordem: pule, volte e continue quando puder.'],['vendedoras','Trilha Equipe de Loja e Vendedoras','Seis treinamentos para quem atende e vende. Comece por onde quiser: todos estão abertos.'],['fiscais','Trilha de Operadores Fiscais','Seis treinamentos sobre prevenção, postura, abordagem e respeito. Todos abertos, em qualquer ordem.'],['logistica','Trilha de Logística','Doze treinamentos curtos, do recebimento à entrega. Todos abertos, em qualquer ordem.'],['novo','Primeira Liderança','Oito treinamentos para quem acabou de assumir uma equipe. Também em qualquer ordem.']];
+const PROGS=[['gerentes','Programa Gerentes de Loja','Nove treinamentos para gerentes e subgerentes. Faça em qualquer ordem: pule, volte e continue quando puder.'],['vendedoras','Trilha Equipe de Loja e Vendedoras','Seis treinamentos para quem atende e vende. Comece por onde quiser: todos estão abertos.'],['fiscais','Trilha de Operadores Fiscais','Oito treinamentos: a integração, a abordagem, a postura em loja, o cuidado com os processos e o respeito às pessoas. Todos abertos, em qualquer ordem.'],['logistica','Trilha de Logística','Doze treinamentos curtos, do recebimento à entrega. Todos abertos, em qualquer ordem.'],['novo','Primeira Liderança','Oito treinamentos para quem acabou de assumir uma equipe. Também em qualquer ordem.']];
 const FIL=[['','Todos'],['todos','Para toda a equipe'],['gerentes','Gerentes de Loja'],['vendedoras','Equipe de Loja e Vendedoras'],['fiscais','Operadores Fiscais'],['logistica','Logística'],['novo','Primeira Liderança'],['lider','Lideranças'],['seg','Segurança']];
 const hr=h=>Math.floor(h)+'h'+(h%1?'30':''),soma=l=>l.reduce((s,c)=>s+c.h,0);
 $('hs').textContent=`+ ${Math.floor(soma(CATALOGO)/5)*5}h de conteúdo`;
@@ -87,7 +87,7 @@ const pinta=()=>{const m=meu(),q=marca($('busca').value).replace(/^-|-$/g,'');
  $('quem').innerHTML=pes?`<span>Participante: <b>${esc(pes.nome)}</b></span><button id="tro">Trocar participante</button>`:'';
  $('chips').innerHTML=FIL.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]===filtro}">${f[1]}</button>`).join('');
  const acha=c=>!q||marca(c.n+' '+c.d).includes(q);
- let h=PROGS.filter(g=>!filtro||filtro===g[0]).map(g=>{const t=CATALOGO.filter(c=>c.p===g[0]),l=t.filter(acha);return l.length?`<section class="pg ${g[0]}"><div class="cb"><h2>${g[1]}</h2><p>${g[2]} <b>Carga horária da trilha: ${hr(soma(t))}.</b></p></div><div class="gr">${l.map(c=>`<div class="it">${cartao(c,m)}${c.ref?`<button class="rf" data-c="${c.ref}">Jogo de reforço, opcional</button>`:''}</div>`).join('')}</div>${q?'':cert(g,t,m)}${extra(g[0],m,acha)}</section>`:extra(g[0],m,acha)}).join('');
+ let h=PROGS.filter(g=>!filtro||filtro===g[0]).map(g=>{const t=[...CATALOGO.filter(c=>c.tr===g[0]).map(c=>({...c,o:1})),...CATALOGO.filter(c=>c.p===g[0])],l=t.filter(acha);return l.length?`<section class="pg ${g[0]}"><div class="cb"><h2>${g[1]}</h2><p>${g[2]} <b>Carga horária da trilha: ${hr(soma(t))}.</b></p></div><div class="gr">${l.map(c=>`<div class="it">${cartao(c,m)}${c.ref?`<button class="rf" data-c="${c.ref}">Jogo de reforço, opcional</button>`:''}</div>`).join('')}</div>${q?'':cert(g,t,m)}${extra(g[0],m,acha)}</section>`:extra(g[0],m,acha)}).join('');
  const ha=c=>!c.o&&!c.x&&c.p!=='reforco'&&(!filtro||c.p===filtro)&&acha(c),l=CATALOGO.filter(ha),ob=OBRAS.filter(ha);
  if(l.length+ob.length){const s=`<section class="ou"><h2>${filtro?FIL.find(f=>f[0]===filtro)[1]:'Treinamentos gerais'}</h2><div class="gr">${l.map(c=>cartao(c,m)).join('')}${ob.map(emObra).join('')}</div></section>`;h=s+h}
  $('gr').innerHTML=h||'<p class="va">Nenhum treinamento com esse tema. Tente outra palavra ou outro filtro.</p>'};
