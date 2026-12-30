@@ -6,4 +6,5 @@ Portal de treinamentos da Oficina Muda, em jogos e animações.
 - `catalogo.js`: lista de treinamentos e dos que estão em construção
 - `cursos.js` e `nr05.js`: conteúdo dos jogos
 - `jogo.html`, `jogo.js`, `jogo.css`: motor dos jogos
+- `gerentes.html`: animações do Programa Gerentes de Loja e da Integração
 - `lideranca.html`: animações da Primeira Liderança
