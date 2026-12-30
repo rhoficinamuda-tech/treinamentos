@@ -6,6 +6,7 @@
 <meta name="claude:search" content="Portal de treinamentos da Oficina Muda, com jogos e animações para equipes, lideranças, lojas e segurança do trabalho. A pessoa escolhe um treinamento num mural de retalhos coloridos, avança por fases, desafios e prova, e pede o certificado ao RH. Traz busca, filtros por público, trilhas sugeridas e progresso salvo no aparelho. Também serve como universidade corporativa ou escola interna.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap">
 <style>
 :root{--ink:#2b2422;--mar:#713127;--lar:#cb4f36;--our:#f1b241;--mus:#5f7254;--are:#acb586;--car:#b99678;--cl:#f4f5ef}
@@ -30,7 +31,7 @@ a.b{display:inline-flex;align-items:center;text-decoration:none}.ac{display:flex
 .qm{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.qm button{background:none;border:0;padding:10px 0;text-decoration:underline;font-weight:600}
 @media(max-width:820px){.he{grid-template-columns:1fr}.he .f{order:-1;min-height:min(92vw,440px)}.he .f img{object-position:50% 13%}}
 </style>
-<header class="he"><div><span class="lg"><img src="img/logo.png" alt="Oficina Muda"></span><h1>Oficina de Treinamentos Muda</h1><p class="hs" id="hs"></p><p>Aprenda jogando e em histórias animadas. Tudo está aberto: comece por onde quiser, avance no seu ritmo e peça o seu certificado ao RH.</p><div class="ac"><button class="b" id="cta">Escolher treinamento</button><a class="b s" target="_blank" rel="noopener" href="https://wa.me/5521967602566?text=Ol%C3%A1%2C%20RH%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Oficina%20de%20Treinamentos%20Muda.">Dúvidas? Fale com o RH</a></div><div class="qm" id="quem"></div></div><div class="f"><img src="img/home.webp" srcset="img/home-m.webp 900w, img/home.webp 1600w" sizes="(max-width:820px) 100vw, 60vw" alt="Mulher sentada sobre uma pilha de tecidos coloridos" fetchpriority="high"></div></header>
+<header class="he"><div><span class="lg"><img src="img/logo.png" alt="Oficina Muda"></span><h1>Oficina de Treinamentos Muda</h1><p class="hs" id="hs"></p><p>Aprenda jogando e em histórias animadas. Tudo está aberto: comece por onde quiser, avance no seu ritmo e peça o seu certificado ao RH.</p><div class="ac"><button class="b" id="cta">Escolher treinamento</button><a class="b s" target="_blank" rel="noopener" href="https://wa.me/5521967602566?text=Ol%C3%A1%2C%20RH%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Oficina%20de%20Treinamentos%20Muda.">Dúvidas? Fale com o RH</a></div><div class="qm" id="quem"></div></div><div class="f"><img src="img/home.webp" srcset="img/home-m.webp 800w, img/home.webp 1280w" sizes="(max-width:820px) 100vw, 60vw" alt="Mulher sentada sobre uma pilha de tecidos coloridos" fetchpriority="high"></div></header>
 <style>
 .fi{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:38px 20px}.fi h2{font-size:46px;color:var(--mar);flex:1 1 100%}
 .fi button{min-height:46px;padding:8px 20px;border:2px solid var(--mar);border-radius:99px;background:#fff;font-weight:600;color:var(--mar)}.fi button[aria-pressed=true]{background:var(--mar);color:#fff}
@@ -63,7 +64,7 @@ dialog{border:0;border-radius:24px;padding:32px;width:min(480px,calc(100vw - 32p
 </style>
 <div id="sala" hidden><div><button id="sai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3Z" fill="currentColor"/></svg>Página inicial</button><b id="st"></b></div></div>
 <dialog id="dq"><form method="dialog" id="fq"><h2>Quem vai aprender hoje?</h2><p>Seu nome completo vai no pedido do certificado.</p><label>Nome completo<input id="nome" required minlength="5" maxlength="90" autocomplete="name"></label><div class="a"><button class="b" type="submit">Entrar</button><button class="b s" type="button" id="fe">Agora não</button></div></form></dialog>
-<script src="catalogo.js?v=202612301118"></script>
+<script src="catalogo.js?v=202612301123"></script>
 <script>
 {
 const $=i=>document.getElementById(i),le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},poe=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
