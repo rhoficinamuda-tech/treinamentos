@@ -158,3 +158,219 @@ const PROVA=[
 ['O que não pode faltar em um plano de ação?',['Uma frase de efeito','Responsável e prazo','O nome do culpado','Um cartaz'],1,14]];
 
 CURSOS.nr05={ft:'palma',n:'Designado da CIPA (NR-05)',p:'seg',ic:'FaShieldAlt',cor:'#713127',d:'Treinamento obrigatório do designado: 15 fases, do ambiente à prevenção no dia a dia.',saud:'Olá, seja <span style="white-space:nowrap">bem-vindo</span> ao treinamento de Designado da CIPA',msg:'de Designado da CIPA (NR-05)',obrig:1,min:11,key:'muda-nr5-v1',F:FASES,P:PROVA};
+
+/* contexto de cada fase: título, história, o que vai entender, desfecho, frase para levar, práticas usadas */
+for(const [k,v] of Object.entries({
+"nr05": [
+[
+"O fio que estava ali há três meses",
+[
+"Todos sabiam do fio atravessado no ateliê. Levantavam o pé ao passar, sem nem pensar. Virou parte do caminho, como um degrau.",
+"Numa terça-feira, alguém passou carregando uma pilha de peças que tampava a visão. O pé não levantou.",
+"O perigo mais traiçoeiro é aquele com que a gente se acostuma. Ser designado da CIPA é voltar a enxergar o que todos já deixaram de ver."
+],
+"Como olhar para um ambiente de trabalho e reconhecer perigos e riscos antes do acidente.",
+"A pessoa se apoiou na bancada e não caiu. O fio foi preso naquela mesma tarde, em cinco minutos. Cinco minutos que estavam disponíveis havia três meses.",
+"Se você já se acostumou a desviar, já devia ter avisado.",
+[
+1
+]
+],
+[
+"“Meu punho dói, mas não conta para ninguém”",
+[
+"João costura há onze anos. Há três semanas, acorda com o punho dolorido. Não caiu, não bateu, não se cortou. Por isso, acha que não é nada.",
+"Ele contou para você em voz baixa, com medo de parecer fraco e de ser visto como problema.",
+"Nem todo acidente faz barulho. Alguns chegam devagar, um ponto de costura por vez. Quando alguém confia em você para contar, a prevenção já começou."
+],
+"O que a lei considera acidente e doença do trabalho e por que o quase acidente importa.",
+"João foi avaliado por quem podia avaliar, e o posto de trabalho foi observado. A cadeira e o ritmo mudaram. Ele continua costurando, agora sem esconder a dor.",
+"A dor contada cedo dá tempo de cuidar.",
+[
+1
+]
+],
+[
+"“Foi falta de atenção”",
+[
+"O relatório tinha uma linha: “Colaborador se machucou por falta de atenção. Orientado a ter mais cuidado”. Assinado, arquivado, encerrado.",
+"Quarenta dias depois, outra pessoa se machucou na mesma máquina, no mesmo lugar, do mesmo jeito. Também foi “falta de atenção”?",
+"Quando duas pessoas tropeçam na mesma pedra, o problema não está nos pés. Investigar é procurar a pedra."
+],
+"Como investigar para que não se repita, sem caçar culpados.",
+"Na segunda investigação, perguntaram “por quê?” até o fim. A proteção da máquina estava solta e atrapalhava a tarefa. Corrigida a causa, não houve terceira vez.",
+"Quem procura culpado encontra um nome. Quem procura causa encontra a solução.",
+[
+0
+]
+],
+[
+"A luva não resolve tudo",
+[
+"O ateliê ficou barulhento com a máquina nova. A solução veio rápido: uma caixa de protetores de ouvido. Problema resolvido?",
+"A máquina continuou barulhenta. Quem esquecia o protetor ficava exposto. Quem visitava o setor também. E ninguém se perguntou se dava para reduzir o barulho.",
+"O equipamento de proteção individual é importante, mas é a última barreira. Antes dele, existem saídas mais fortes, que protegem até quem se esquece."
+],
+"O que é higiene do trabalho e em que ordem os riscos devem ser controlados.",
+"A máquina foi isolada em outro espaço e recebeu manutenção. O barulho caiu para todos. O protetor continuou em uso, como complemento, e não como desculpa.",
+"Primeiro, tire o risco do caminho. Depois, proteja a pessoa.",
+[
+0
+]
+],
+[
+"A prensa deu choque. A entrega é hoje",
+[
+"Marcos encosta na prensa térmica e sente a descarga. Olha o relógio, olha a pilha de peças, olha para você. “Dá para terminar, só faltam vinte.”",
+"É nesse instante que as leis de segurança saem do papel. Elas não foram escritas para atrapalhar a entrega. Muitas nasceram depois que alguém terminou “só mais vinte”.",
+"Conhecer a lei dá a você algo valioso nessa hora: a segurança para dizer “para”."
+],
+"Quem responde por quê na lei, para que servem as NRs e o que é o direito de interromper o trabalho.",
+"A prensa foi desligada e sinalizada, e a liderança foi avisada. A entrega atrasou. Marcos foi para casa inteiro.",
+"Nenhum prazo vale uma pessoa.",
+[
+2
+]
+],
+[
+"O primeiro dia da volta",
+[
+"Carlos passou meses em reabilitação. Voltou com uma restrição por escrito: não carregar peso. Chegou cedo, feliz e um pouco nervoso.",
+"Às nove, alguém pediu: “Dá uma força aqui com essas caixas?”. Não foi por mal. É que ninguém tinha avisado, e ele ficou sem jeito de recusar.",
+"Incluir não é só abrir a porta. É preparar o que existe do lado de dentro."
+],
+"Quem são as pessoas com deficiência e os reabilitados e como a prevenção precisa servir a todos.",
+"A tarefa foi ajustada, a liderança recebeu a orientação, sem expor a saúde de ninguém, e Carlos ajudou a pensar o próprio posto. Ele voltou ao trabalho de verdade.",
+"Segurança que não serve para todos não é segurança.",
+[
+1
+]
+],
+[
+"A reunião em que ninguém mandava sozinho",
+[
+"Na mesma mesa, uma pessoa indicada pela empresa e outra eleita pelos colegas. Uma pensa no custo da mudança. A outra conhece a dor de quem usa a máquina.",
+"Elas discordam, conversam e registram em ata. Dali sai a troca de uma escada, uma placa e um treinamento.",
+"A CIPA funciona assim: ninguém tem todas as respostas, e é por isso que os dois lados precisam estar ali."
+],
+"O que é a CIPA, quem participa dela e como funciona.",
+"Meses depois, ninguém lembra da reunião. A escada nova continua lá, e ninguém caiu. É esse o tipo de vitória da CIPA: a que não vira notícia.",
+"Prevenção boa é aquela que ninguém percebe.",
+[
+0
+]
+],
+[
+"A escada quebrada e a sua assinatura",
+[
+"Você viu o degrau quebrado, avisou e recebeu um “pode deixar”. Passaram-se quinze dias. A escada continua no mesmo lugar, e alguém acabou de subir nela.",
+"Bate a dúvida: insistir é ser chato? Consertar por conta própria? Deixar para lá, já que “eu avisei”?",
+"Ser designado não é carregar a segurança da empresa nas costas. É não deixar que um aviso importante morra no caminho."
+],
+"O que cabe a você, o que não cabe e como acompanhar um risco até o fim.",
+"Você registrou por escrito, pediu para retirar a escada de uso e combinou um prazo. Ela saiu do setor no mesmo dia. A nova chegou depois.",
+"Avisar é o começo. Acompanhar é o trabalho.",
+[
+1
+]
+],
+[
+"Por onde começar quando tudo parece urgente?",
+[
+"Você fez uma ronda e voltou com onze anotações: lâmpada queimada, quadro elétrico aberto, cadeira ruim, caixa no corredor. Tudo precisa de atenção. Nada pode ser feito ao mesmo tempo.",
+"Quem começa pelo mais fácil fica com a sensação de dever cumprido. E o quadro elétrico continua aberto.",
+"Avaliar risco é aprender a ordenar a lista pela pergunta certa: o que pode machucar mais, e com que chance?"
+],
+"Como identificar perigos e usar uma matriz simples para definir prioridades.",
+"O quadro elétrico foi o primeiro da fila. A lâmpada veio depois. As onze anotações viraram um plano com ordem, nome e data.",
+"Prioridade não é o que grita mais. É o que machuca mais.",
+[
+0
+]
+],
+[
+"O documento mais vivo da empresa",
+[
+"No papel, o setor tinha quatro máquinas. Na vida real, eram seis. As duas novas chegaram em agosto, e ninguém avisou quem cuida do PGR.",
+"O documento estava impecável. Só não descrevia mais a empresa que existia do outro lado da porta.",
+"O PGR não é um arquivo para mostrar à fiscalização. É um mapa. E mapa desatualizado leva as pessoas para o lugar errado."
+],
+"O que é o PGR, o que há dentro dele e como a sua observação o mantém verdadeiro.",
+"Um designado comparou a lista com o setor e enviou uma mensagem de três linhas. As máquinas entraram no inventário, e os cuidados também.",
+"Você é os olhos do PGR no lugar onde o trabalho acontece.",
+[
+1
+]
+],
+[
+"A conversa que ela ensaiou por semanas",
+[
+"Ela esperou todos saírem. Fechou a porta com cuidado e disse: “Posso te contar uma coisa?”. Mostrou o celular. As mensagens eram de um colega, íntimas e insistentes.",
+"Até chegar ali, ela pensou em desistir muitas vezes. Pensou que não acreditariam nela. Pensou que diriam que era exagero.",
+"Os próximos minutos não vão resolver o caso. Mas podem decidir se ela vai continuar pedindo ajuda."
+],
+"O que é assédio moral e sexual, o que a lei exige e como acolher um relato.",
+"Ela foi ouvida sem perguntas que culpam. Recebeu a informação dos canais e companhia para procurá-los. No fim, disse só: “Obrigada por acreditar”.",
+"Você não precisa ter a solução. Precisa ser um lugar seguro.",
+[
+1
+]
+],
+[
+"A bronca que calou o setor",
+[
+"“Quantas vezes eu tenho que falar para usar o protetor?” A frase ecoou pelo galpão. O colega colocou o protetor na hora. Tirou assim que ficou sozinho.",
+"Na semana seguinte, ele viu um vazamento perto da tomada. Pensou em avisar, lembrou da bronca e deixou quieto.",
+"Quando a segurança só aparece para brigar, as pessoas aprendem a esconder. Quando ela aparece para conversar, as pessoas aprendem a contar."
+],
+"Como falar de segurança de um jeito que as pessoas queiram ouvir.",
+"Na conversa seguinte, a pergunta foi outra: “O que te incomoda nesse protetor?”. Ele apertava. Trocaram o modelo. E o próximo vazamento foi avisado em dois minutos.",
+"Bronca muda o gesto. Conversa muda o hábito.",
+[
+1
+]
+],
+[
+"O que os seus olhos pulam",
+[
+"Você passa pelo estoque todos os dias. Faça um teste: de memória, onde está o extintor? A saída está livre? Tem alguma caixa acima da última prateleira?",
+"É difícil lembrar, e isso é normal. O cérebro economiza energia e deixa de registrar o que é repetido.",
+"A inspeção existe para vencer esse piloto automático. É o mesmo lugar de sempre, visto como se fosse a primeira vez."
+],
+"Como planejar, fazer e registrar uma inspeção que encontra o problema antes do acidente.",
+"Quem fez a inspeção com calma encontrou uma saída bloqueada, que centenas de passos tinham ignorado. Liberar levou dez minutos.",
+"Olhe de novo. Desta vez, para ver.",
+[
+0
+]
+],
+[
+"Os primeiros três minutos",
+[
+"Um barulho seco. Um colega no chão, ao pé da escada. Todo mundo corre. Alguém quer levantá-lo. Alguém filma. Alguém grita para chamar ajuda, mas ninguém liga.",
+"Não falta vontade de ajudar. Falta ordem. No susto, só lembramos do que já tínhamos aprendido antes.",
+"É por isso que você está estudando isto hoje, com calma e sem ninguém no chão."
+],
+"O que fazer nos primeiros minutos, o que registrar e quando emitir a CAT.",
+"Uma pessoa assumiu: isolou o local, pediu que ninguém o movesse, ligou para o 192 e avisou a liderança. O socorro encontrou tudo pronto. O registro, feito no mesmo dia, ajudou a corrigir a causa.",
+"Na hora do susto, quem se preparou guia os outros.",
+[
+0
+]
+],
+[
+"O cartaz desbotado",
+[
+"Na parede do refeitório há um cartaz de segurança de três anos atrás. A cor sumiu, um canto soltou. Ninguém lê. Ninguém lembra quem colocou.",
+"No ateliê ao lado, não há cartaz nenhum. Mas, toda segunda, alguém dá uma volta rápida, conversa com quem está ali e resolve uma coisa pequena.",
+"Qual dos dois lugares é mais seguro? Prevenção não é uma campanha que passa. É um cuidado que se repete até virar o jeito de trabalhar."
+],
+"Como manter a prevenção viva o ano todo, com ações simples e possíveis.",
+"Você chegou à última fase. O fio do começo da trilha já não passa despercebido pelos seus olhos. Agora, a volta de segunda-feira é com você.",
+"Cuidado que se repete vira cultura.",
+[
+1
+]
+]
+]
+}))v.forEach((h,i)=>CURSOS[k].F[i].h=h);

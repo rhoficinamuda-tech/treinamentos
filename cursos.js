@@ -501,3 +501,886 @@ P:[['Um ponto forte pode:',['Ser ignorado','Apoiar o que é difícil','Substitui
 G:['Junte autoavaliação, feedback e resultados.','Escolha um foco por mês.','Pequeno e repetido vence o grande e abandonado.','Peça exemplo, agradeça e aplique o feedback.','Tropeçou? Recomece hoje.']}
 });
 for(const k in MAIS){const c=CURSOS[k],m=MAIS[k];m.c.forEach((x,i)=>c.F[i].c.push(x));c.F.push(m.F);c.P.push(...m.P);c.G=m.G}
+
+/* contexto de cada fase: título, história, o que vai entender, desfecho, frase para levar, práticas usadas */
+for(const [k,v] of Object.entries({
+"assedio": [
+[
+"Era só uma brincadeira. Para quem?",
+[
+"Todos os dias, às oito, o ateliê ria. Alguém soltava o mesmo apelido sobre o corpo de Fábio, e a sala inteira acompanhava. Fábio ria também. Era mais fácil rir do que explicar.",
+"Um mês depois, ele parou de almoçar com o grupo. Depois, parou de dar ideias. No fim, começou a faltar. Ninguém entendeu o motivo. Afinal, “ele sempre levou na esportiva”.",
+"O assédio quase nunca chega gritando. Muitas vezes, ele chega rindo, vira costume e se esconde na frase “aqui sempre foi assim”."
+],
+"Como separar uma convivência saudável de uma conduta que machuca, antes que ela vire rotina.",
+"Um colega percebeu e disse, sem discurso: “Vamos chamar o Fábio pelo nome?”. O apelido sumiu em uma semana. Fábio voltou a almoçar com o grupo, e as ideias dele voltaram junto.",
+"Se só um lado ri, não é brincadeira.",
+[
+0
+]
+],
+[
+"O que você faz nos próximos dez segundos?",
+[
+"Fim de tarde, loja cheia. Lia atende um cliente que troca o assunto da roupa pelo corpo dela. Ela perde a voz. Olha em volta, procurando alguém.",
+"A três passos dali, dois colegas viram tudo. Um pensa: “não é comigo”. O outro pensa: “não sei o que fazer”. Os dois ficam parados, e Lia se sente sozinha em uma loja lotada.",
+"A maioria das pessoas não se omite por maldade. Omite-se porque ninguém ensinou o que fazer. É isso que muda agora."
+],
+"O que fazer quando acontece com você, quando alguém te conta e quando você presencia.",
+"Bastou uma frase: “Lia, me ajuda aqui um minuto?”. Ela saiu da situação, a liderança assumiu o atendimento, e alguém perguntou como ela estava. Dez segundos de coragem tranquila mudaram o dia dela.",
+"Você não precisa enfrentar ninguém para proteger alguém.",
+[
+0
+]
+],
+[
+"Ele quis ajudar. E quase estragou tudo",
+[
+"Quando soube do que acontecia com uma colega, Otto fez o que parecia certo: chamou o acusado para “tirar satisfação” na frente de todos.",
+"Em uma hora, o ateliê inteiro sabia. A colega, que tinha pedido discrição, virou assunto. E o acusado teve tempo de combinar versões.",
+"Boa intenção sem caminho certo pode ferir de novo. Por isso existem canais: eles protegem quem fala, ouvem os dois lados e deixam a apuração com quem foi preparado para ela."
+],
+"Quais são os canais, o que a lei garante e qual é a parte de cada um.",
+"Otto pediu desculpas e, dessa vez, fez diferente: explicou a Ouvidoria e o RH e se ofereceu para ir junto. O relato foi registrado e apurado com sigilo, com cada parte ouvida em separado.",
+"Acolher é seu papel. Apurar é papel do canal.",
+[
+0
+]
+],
+[
+"O grupo de mensagens também é local de trabalho",
+[
+"São 21h. O celular vibra: uma montagem com a foto de Davi, seguida de uma fila de risadas. Você está no sofá, fora do expediente, e poderia só virar a tela para baixo.",
+"Só que Davi também recebeu. E amanhã, às oito, ele vai entrar na mesma sala que todos os que riram.",
+"Nem toda situação vem com etiqueta. Entre o elogio e o constrangimento, entre a piada e a humilhação, existe uma zona cinzenta. É nela que o seu critério faz diferença."
+],
+"Como decidir nas situações que não parecem óbvias. Desta vez, você escreve o rumo da história de Davi.",
+"Davi foi ouvido, e o caso seguiu pelo canal certo. Ele contou depois que o que mais pesou não foi a montagem. Foi achar que todos concordavam com ela. Uma única mensagem quebrou essa ideia.",
+"Silêncio também é resposta. Escolha a sua.",
+[
+1,
+2
+]
+]
+],
+"psico": [
+[
+"A equipe não ficou fraca. O trabalho ficou pesado",
+[
+"Célia lidera a expedição há seis anos. Neste mês, dois colaboradores choraram no banheiro, um pediu para sair e o erro nas caixas dobrou. O primeiro pensamento dela foi: “essa geração não aguenta nada”.",
+"Depois ela olhou para o quadro na parede. Os pedidos tinham crescido, a equipe tinha diminuído e a prioridade mudava três vezes por dia, cada vez na voz de um chefe diferente.",
+"A pergunta mudou. Em vez de “o que há de errado com eles?”, ela perguntou: “o que há de errado com este trabalho?”. É nessa troca que começa a prevenção."
+],
+"O que são os riscos psicossociais e por que eles estão no trabalho, e não na personalidade das pessoas.",
+"Célia combinou uma só voz para definir prioridades. Em poucos dias, o quadro deixou de mudar a cada hora. Ninguém precisou “ficar mais forte”. O trabalho é que ficou mais claro.",
+"Antes de perguntar o que a pessoa tem, pergunte o que o trabalho tem.",
+[
+0
+]
+],
+[
+"Os sinais estavam lá. Todos eles",
+[
+"Bruno era o primeiro a chegar. Depois passou a chegar em cima da hora. Depois, atrasado. Parou de almoçar com o grupo e trocou duas etiquetas na mesma manhã.",
+"Cada sinal, sozinho, tinha uma desculpa: o ônibus, o calor, o cansaço. Juntos, contavam uma história que ninguém parou para ler.",
+"Líder atento não é quem adivinha. É quem percebe a mudança, chega perto com respeito e pergunta antes de concluir."
+],
+"Quais sinais pedem atenção e como transformar uma percepção em conversa.",
+"Na conversa, Bruno contou que acumulava duas funções havia um mês. Não era desinteresse. Era excesso. A carga foi redistribuída, e ele voltou a almoçar com o grupo.",
+"Um sinal é detalhe. Três sinais são um pedido.",
+[
+0
+]
+],
+[
+"A palestra foi linda. Na segunda, tudo igual",
+[
+"Teve café da manhã, balão e uma palestra sobre bem-estar. Todos aplaudiram. Na segunda-feira, a mesma pilha de pedidos esperava a mesma equipe reduzida, com o mesmo prazo.",
+"“De que adianta aprender a respirar, se não dá tempo nem de parar?”, disse alguém, baixinho.",
+"A frase é dura e certeira. Cuidar da pessoa é importante. Só que, quando a causa está na organização do trabalho, é ela que precisa mudar primeiro."
+],
+"Em que ordem agir, como registrar e quando buscar ajuda especializada.",
+"O líder escolheu uma única mudança: horário limite para pedido urgente. Deu nome ao responsável, marcou a data e voltou para conferir. Foi menos bonito do que o balão e funcionou muito mais.",
+"Primeiro mude o trabalho. Depois, ofereça o apoio.",
+[
+0
+]
+],
+[
+"Três pedidos de transferência e uma pergunta",
+[
+"Na separação de pedidos, três pessoas pediram para mudar de setor em dois meses. Nenhuma reclamou. Todas disseram a mesma frase educada: “quero novos desafios”.",
+"Você é o líder da área. Pode aceitar a resposta pronta e contratar outras três. Ou pode desconfiar de que o próximo trio vai dizer a mesma coisa.",
+"Daqui em diante, a história é sua."
+],
+"Como conduzir uma conversa de cuidado e corrigir a causa. As decisões são suas.",
+"Com um horário limite para os pedidos e uma escala avisada com antecedência, os pedidos de saída pararam. O setor continuou exigente. Só deixou de ser um lugar de onde as pessoas queriam fugir.",
+"As pessoas não fogem do trabalho. Fogem do jeito como ele está organizado.",
+[
+1,
+2
+]
+]
+],
+"coleta": [
+[
+"O dia em que o lixo contou a nossa história",
+[
+"Na sexta-feira, o saco preto rasgou no meio do galpão. No chão, apareceu tudo misturado: papelão limpo, garrafa, borra de café e um punhado de retalhos ainda bonitos.",
+"Alguém comentou: “Olha quanta coisa boa a gente ia jogar fora”. Ficou aquele silêncio de quem trabalha com moda circular e acabou de ver o contrário dela no próprio chão.",
+"Quase nada ali era lixo. Virou lixo no momento em que foi misturado. Um copo com resto de café é capaz de estragar um saco inteiro de papel limpo."
+],
+"O que é resíduo, o que é rejeito e por que a separação começa na sua mão.",
+"Naquele dia, a equipe separou o conteúdo do saco sobre uma lona. O que sobrou para o descarte comum coube em uma sacola pequena. Ninguém precisou de cartaz para entender.",
+"Nada nasce lixo. A mistura é que transforma.",
+[
+1
+]
+],
+[
+"Três segundos diante da lixeira",
+[
+"Você está com um pote de iogurte na mão. Azul, vermelha, verde, amarela, marrom, cinza. Tem gente atrás esperando. Você joga na primeira e sai andando.",
+"Todos já fizemos isso. Não por descaso, mas por dúvida. E a dúvida, repetida por muitas pessoas, faz a coleta seletiva existir na placa e não funcionar na prática.",
+"A boa notícia: são poucas regras. Quando você entende a lógica, os três segundos bastam."
+],
+"O que cada cor significa, como preparar o material e o que nunca vai na lixeira comum.",
+"Quem aprende a esvaziar, enxaguar e deixar secar resolve a maior parte das dúvidas antes de chegar à lixeira. E quem embrulha e identifica o vidro quebrado protege uma mão que nunca vai conhecer.",
+"Do outro lado do saco, existe uma pessoa.",
+[
+1
+]
+],
+[
+"O retalho que virou vitrine",
+[
+"Era um pedaço de jeans do tamanho de uma mão. Estava indo para o descarte quando uma costureira parou e perguntou: “Posso ver?”.",
+"Ela juntou com outros dez. Virou detalhe de bolso, depois virou peça, depois virou a primeira coisa que o cliente tocava ao entrar.",
+"Na Muda, a coleta seletiva começa uma pergunta antes da lixeira: isto ainda pode ser usado aqui? É essa pergunta que separa uma empresa que recicla de uma empresa circular."
+],
+"Como cuidar de retalhos, caixas e embalagens na loja, no ateliê e no galpão.",
+"Hoje, os retalhos daquele ateliê têm caixa própria, separados por tipo e tamanho e sempre secos. O que antes ocupava espaço agora espera a próxima ideia.",
+"Antes de perguntar onde jogar, pergunte se dá para usar.",
+[
+1
+]
+],
+[
+"Quatro da tarde, chuva e papelão na porta",
+[
+"A coleta passa às cinco. As caixas estão empilhadas na calçada desde o almoço, desmontadas, amarradas, tudo certo. Aí o céu fecha.",
+"Papelão molhado perde qualidade e pode deixar de ser reciclado. Em dez minutos, o trabalho da semana inteira pode virar rejeito.",
+"Coleta seletiva de verdade acontece assim: no imprevisto, no detalhe, na decisão de quem estava por perto. Hoje, quem está por perto é você."
+],
+"Como montar um posto de coleta que funciona e resolver os imprevistos do dia a dia.",
+"As caixas entraram, a coleta levou tudo seco, e a equipe combinou um lugar coberto para os próximos dias. O imprevisto virou rotina melhor.",
+"Rotina boa é aquela que aguenta um dia de chuva.",
+[
+1
+]
+]
+],
+"circular": [
+[
+"Uma calça, duas histórias",
+[
+"Imagine duas calças jeans iguais, compradas no mesmo dia. A primeira rasgou no joelho e foi para o lixo. Fim.",
+"A segunda também rasgou. Só que alguém olhou para ela e viu tecido bom em volta do rasgo. Virou saia. Anos depois, virou bolsa. Um dia, a barra virou o detalhe de uma jaqueta que uma pessoa escolheu entre dezenas.",
+"As duas calças gastaram a mesma água, a mesma energia e o mesmo trabalho para existir. A diferença estava em quem olhou para o rasgo."
+],
+"O que muda quando saímos do “usar e jogar fora” e o que cada palavra da moda circular quer dizer.",
+"Você acabou de aprender a enxergar a segunda calça. É esse olhar que sustenta tudo o que fazemos aqui, da triagem à vitrine.",
+"O fim de uma peça é uma decisão, não um destino.",
+[
+0
+]
+],
+[
+"Quantas mãos cabem em uma jaqueta?",
+[
+"Uma cliente segura uma jaqueta feita de retalhos e diz: “Que linda. Quem fez?”. O vendedor pensa um instante antes de responder.",
+"Fez quem recebeu o jeans e percebeu que servia. Fez quem separou por cor. Quem desenhou a combinação. Quem costurou reto onde o tecido queria entortar. Quem revisou o último ponto. Quem pendurou com a frente virada para a porta.",
+"Se uma dessas mãos falha, a peça não chega. Se todas acertam, ela dura anos."
+],
+"Como cada área participa da peça e por que qualidade também é sustentabilidade.",
+"“Muita gente boa”, respondeu o vendedor. E contou o caminho da peça. A cliente levou a jaqueta e a história junto.",
+"Você não faz uma etapa. Você faz parte da peça.",
+[
+1
+]
+],
+[
+"A frase bonita que podia custar a confiança",
+[
+"O cartaz estava pronto: “Moda 100% sustentável, salva o planeta”. Bonito, forte e impossível de provar.",
+"Um cliente curioso perguntou ao balcão: “Cem por cento como?”. Quem atendia travou. Não havia resposta, porque a frase tinha nascido do entusiasmo, não dos fatos.",
+"Temos uma história boa de verdade. Ela não precisa de exagero. Precisa de precisão."
+],
+"Como contar o valor da peça com honestidade e reconhecer o greenwashing.",
+"O cartaz mudou para uma frase simples: “Esta peça foi feita com jeans reaproveitado, costurada à mão no nosso ateliê”. Vale quando for verdade para aquela peça, e aí ninguém trava na hora de explicar.",
+"A verdade bem contada vende mais do que a promessa grande.",
+[
+1
+]
+],
+[
+"“Se é de retalho, por que não é mais barato?”",
+[
+"A pergunta chega em um sábado cheio. O tom não é de ofensa, é de curiosidade. Mas ela mexe com quem sabe o trabalho que a peça deu.",
+"Dá para responder com pressa, na defensiva. Ou dá para fazer daquela pergunta o melhor momento do atendimento.",
+"Quem pergunta o preço está pedindo para entender o valor. É a deixa perfeita para contar a história certa."
+],
+"Como apresentar uma peça em 30 segundos e responder às perguntas difíceis com calma e fatos.",
+"O cliente ouviu sobre a triagem, a combinação dos tecidos e a costura manual. Passou a mão na peça de novo, mais devagar. O preço era o mesmo. O olhar dele, não.",
+"Preço é um número. Valor é uma história bem contada.",
+[
+1
+]
+]
+],
+"cnv": [
+[
+"Cinco palavras que fecharam uma porta",
+[
+"“Você nunca entrega no prazo.” Foram cinco palavras. Gerson, que tinha atrasado duas entregas das últimas dez, ouviu apenas uma delas: nunca.",
+"Ele parou de escutar ali. Passou os minutos seguintes montando a defesa, lembrando as oito entregas certas. A gerente saiu achando que ele não se importava. Ele saiu achando que ela era injusta.",
+"Os dois queriam a mesma coisa: que a entrega chegasse na hora. O que faltou não foi boa vontade. Foi um jeito de dizer."
+],
+"Os quatro passos da Comunicação Não Violenta e a diferença entre o fato e a opinião.",
+"Na segunda tentativa, a gerente disse: “Duas entregas desta semana atrasaram um dia. Fiquei preocupada, porque a loja contava com elas. O que aconteceu?”. Gerson contou. Resolveram em cinco minutos.",
+"Descreva o que a câmera filmaria. O resto é opinião.",
+[
+0
+]
+],
+[
+"“Aqui ninguém me escuta!”",
+[
+"A voz saiu mais alta do que ele queria. O setor inteiro parou. O gerente sentiu o rosto esquentar e já tinha a resposta na ponta da língua: “Abaixe o tom”.",
+"Só que, por baixo do grito, havia um pedido feito três vezes, em voz baixa, e esquecido três vezes.",
+"Quem escuta só o tom perde o recado. Quem escuta o recado quase sempre muda o tom."
+],
+"Como pedir de forma clara e ouvir a necessidade que está por trás da queixa.",
+"O gerente respirou e disse: “Você pediu algo e eu não respondi. É isso?”. O ombro do colaborador baixou na hora. A conversa que começou em grito terminou em combinado.",
+"Toda reclamação é um pedido que cansou de esperar.",
+[
+1
+]
+],
+[
+"A mensagem que você não enviou",
+[
+"São 18h40. O estoque errou de novo, e o cliente ouviu de você um “sinto muito” que não era seu. Você abre a mensagem e digita tudo o que pensa. Em maiúsculas.",
+"O dedo está em cima do botão. Existem dois futuros a partir daqui. Em um deles, você tem cinco minutos de alívio e três semanas de clima ruim.",
+"No outro, você apaga, respira e prepara uma conversa. Dá mais trabalho hoje e muito menos amanhã."
+],
+"Como preparar uma conversa difícil, lidar com a própria raiva e ser firme sem atacar.",
+"Você apagou. No dia seguinte, falou do fato, do efeito e do que precisava. Descobriu que o estoque recebia a lista incompleta. O erro tinha uma causa, e agora tinha solução.",
+"Raiva é aviso, não é roteiro.",
+[
+1
+]
+],
+[
+"A bancada da discórdia",
+[
+"Todas as manhãs, Igor encontra a bancada bagunçada. Todas as noites, Renato corre para terminar a última peça antes do fim do turno. Um diz “folgado”. O outro diz “implicante”.",
+"Eles já não se cumprimentam. O assunto é uma bancada, mas virou caráter.",
+"Você lidera os dois. Escolher um lado é rápido e não resolve. Entender o que cada um precisa demora dez minutos e pode encerrar a briga."
+],
+"Como traduzir ataques em necessidades e conduzir uma conversa entre duas pessoas.",
+"Igor precisava das ferramentas à mão. Renato precisava de tempo para terminar. Reservaram os dez minutos finais do turno, dentro do expediente, para arrumar. A bancada ficou limpa, e o bom-dia voltou.",
+"Quando o rótulo sai da conversa, a solução entra.",
+[
+2
+]
+]
+],
+"pdi": [
+[
+"O plano que dormiu na gaveta",
+[
+"Todo ano era igual: em janeiro, a equipe preenchia o PDI. Em fevereiro, ninguém lembrava o que tinha escrito. Em dezembro, copiavam o do ano anterior.",
+"Até que Noel, gerente de loja, fez uma pergunta diferente a uma pessoa do time: “Daqui a um ano, o que você quer conseguir fazer que hoje não consegue?”.",
+"Ela respondeu sem pensar: “Quero abrir a loja sozinha”. Pronto. O papel tinha acabado de ganhar um motivo."
+],
+"O que é um PDI de verdade, de quem ele é e como escolher o foco certo.",
+"O plano dela coube em meia folha. Só tinha um foco. E, por ser dela, não foi para a gaveta: foi para a rotina.",
+"PDI não é formulário. É um acordo com o futuro de alguém.",
+[
+0
+]
+],
+[
+"“Melhorar a comunicação” não leva a lugar nenhum",
+[
+"Estava escrito assim, em letra caprichada: “Meta: melhorar a comunicação”. O gerente leu, concordou com a cabeça e assinou.",
+"Três meses depois, os dois se encontraram para avaliar. Melhorou? Ela achava que sim. Ele achava que não. Os dois estavam certos, porque ninguém tinha combinado o que seria melhorar.",
+"Meta vaga é gentil no começo e injusta no fim. Meta clara dá trabalho por dez minutos e protege os dois pelo resto do ano."
+],
+"Como transformar intenção em meta e escolher ações que ensinam de verdade.",
+"A meta virou: “Conduzir a reunião de segunda, em até 15 minutos, a partir de março”. Dava para ver, medir e comemorar.",
+"Se não dá para ver quando aconteceu, ainda não é meta.",
+[
+0
+]
+],
+[
+"Dois meses depois, silêncio",
+[
+"Rafael saiu animado da conversa de PDI. Dois meses se passaram. Nenhuma ação começou, e ele desviava o olhar quando cruzava com o gerente.",
+"A conclusão fácil estava pronta: falta de interesse. Só que o plano tinha oito ações, todas grandes. Rafael não sabia por onde começar e ficou com vergonha de contar.",
+"Planos raramente morrem por preguiça. Morrem por falta de conversa."
+],
+"Como acompanhar sem vigiar, ajustar sem culpa e manter o plano vivo.",
+"Uma conversa de 15 minutos cortou o plano pela metade e definiu um primeiro passo pequeno. Rafael começou na mesma semana.",
+"Plano sem encontro marcado é só papel.",
+[
+1
+]
+],
+[
+"Tiago quer liderar. Você precisa dele no estoque",
+[
+"Tiago é bom, tem vontade e já avisou: quer ser líder. Você olha para a área e vê outra urgência: alguém precisa dominar o estoque, e ele é a melhor pessoa para isso.",
+"Parece um impasse. O sonho dele de um lado, a necessidade da loja do outro.",
+"E se não forem dois caminhos? Um bom PDI costura os dois: o que a pessoa quer e o que a área precisa, na mesma linha."
+],
+"Como montar um PDI completo, da primeira conversa à última revisão.",
+"Tiago organizou o inventário coordenando duas pessoas. Aprendeu o processo e praticou liderança. A loja ganhou um estoque em ordem e um futuro líder.",
+"O melhor plano serve à pessoa e à loja ao mesmo tempo.",
+[
+2
+]
+]
+],
+"vendas": [
+[
+"Ela quase foi embora",
+[
+"A cliente parou na porta. Olhou para dentro, viu dois vendedores conversando e deu meio passo para trás. Ninguém fez nada de errado. Só não fizeram nada.",
+"Então um deles levantou os olhos, sorriu e disse: “Boa tarde! Fique à vontade, estou por aqui”. E voltou a arrumar a arara, sem persegui-la.",
+"Ela entrou. Os primeiros segundos não vendem a roupa. Eles vendem a permissão para a pessoa ficar."
+],
+"Como receber bem, ler os sinais do cliente e preparar a loja para dizer “seja bem-vindo”.",
+"Ela ficou vinte minutos, provou três peças e levou uma. Na saída, comentou: “Gostei daqui”. Repare que ela não falou da roupa.",
+"O cliente decide ficar antes de decidir comprar.",
+[
+0
+]
+],
+[
+"“Essa sai muito” não é argumento",
+[
+"O vendedor conhecia o tecido, a modelagem e o preço de cor. Falou tudo em um minuto. O cliente agradeceu e devolveu o cabide.",
+"Na arara ao lado, outra pessoa do time perguntou: “É para alguma ocasião?”. “Um casamento de dia, no sítio, e eu morro de calor.”",
+"Em uma frase, ela soube a ocasião, o lugar e a maior preocupação dele. O primeiro vendedor falou da peça. A segunda descobriu para quem era a peça."
+],
+"Como perguntar antes de oferecer e transformar característica em benefício.",
+"“Esta aqui é de algodão leve e solta no corpo: você dança a tarde toda sem sentir calor.” Mesma arara, mesmo preço. Agora, com motivo.",
+"Primeiro descubra a história do cliente. Depois conte a da peça.",
+[
+1
+]
+],
+[
+"O cliente irritado é um cliente que voltou",
+[
+"Ele entra com a sacola na mão e a testa franzida. A costura abriu na segunda vez que usou. A voz é seca: “Quero saber como vocês resolvem isso”.",
+"É tentador se defender. Mas repare em um detalhe: ele poderia ter desistido da loja, falado mal para os amigos e nunca mais aparecer. Em vez disso, veio até você.",
+"Reclamação é a última chance que o cliente dá. E uma chance bem usada pode valer mais do que uma venda perfeita."
+],
+"Como acolher dúvidas e reclamações, fechar sem empurrar e cuidar do depois.",
+"Ele foi ouvido sem interrupção, recebeu um pedido de desculpas e as opções, com clareza. Saiu com o problema resolvido e o nome de quem o atendeu.",
+"Quem reclama ainda acredita em você.",
+[
+0
+]
+],
+[
+"A verdade dentro do provador",
+[
+"A cortina abre. A cliente se vira para você com expectativa nos olhos: “Ficou bom?”. Você olha. Não ficou.",
+"Dizer “ficou ótimo” é fácil e fecha a venda agora. Dizer a verdade do jeito errado machuca. Existe um terceiro caminho, e ele separa quem vende uma vez de quem tem cliente por anos.",
+"A cena é sua. O que você responde?"
+],
+"Como agir nas situações reais da loja, da sinceridade ao “vou pensar”.",
+"Ela saiu sabendo que ali podia pedir opinião. Esse tipo de confiança não aparece no caixa do dia. Aparece no nome dela, na porta, no mês seguinte.",
+"Uma venda sincera rende muitas visitas.",
+[
+1,
+2
+]
+]
+],
+"indicadores": [
+[
+"Loja cheia, caixa vazio",
+[
+"No sábado, a loja parecia uma festa. Gente entrando, provador com fila, equipe correndo. Às 20h, o gerente fechou o caixa e não acreditou: tinha vendido menos do que na terça.",
+"“Impossível. Estava lotado.” Estava mesmo. Mas a sensação conta quantas pessoas entraram. Não conta quantas compraram, nem quanto levaram.",
+"O número não serve para dar bronca. Serve para mostrar o que os olhos não viram na correria."
+],
+"O que cada indicador de venda revela e como eles se juntam em uma conta só.",
+"Com três números lado a lado, a história apareceu: muito movimento, poucas vendas, fila no provador. O problema não era a equipe. Era a espera.",
+"A sensação engana. O número aponta para onde olhar.",
+[
+2
+]
+],
+[
+"As faltas dobraram. E agora?",
+[
+"O relatório chegou com um número em vermelho: as faltas do setor dobraram em um mês. A primeira reação foi pedir uma reunião para “dar um aperto”.",
+"Antes, o líder fez algo simples: olhou os dias. Quase todas eram na segunda-feira, no turno da manhã, desde a mudança da escala.",
+"Atrás de cada número de pessoas, existem pessoas. O indicador abre a pergunta. Quem responde é a conversa."
+],
+"O que mostram turnover e absenteísmo e como ler sem julgar.",
+"A nova escala tirou o único ônibus que chegava a tempo. Um ajuste de vinte minutos resolveu o que nenhuma advertência resolveria.",
+"Antes de cobrar o número, entenda a história dele.",
+[
+1
+]
+],
+[
+"Cinco ações, nenhum resultado",
+[
+"A conversão caiu, e a gerente reagiu com força total: mudou a vitrine, trocou a escala, criou uma promoção, refez o discurso de venda e rearrumou os provadores. Tudo na mesma semana.",
+"A conversão subiu um pouco. Ótimo! Por quê? Ninguém sabia. E, sem saber, não dava para repetir.",
+"Quem mexe em tudo se cansa. Quem mexe em uma coisa por vez aprende."
+],
+"Como sair do número e chegar a uma ação que se consegue medir.",
+"No mês seguinte, ela testou só uma mudança: uma pessoa fixa no provador, por duas semanas. O número subiu, e dessa vez ela sabia exatamente o motivo.",
+"Uma ação, um responsável, um prazo. Depois, a próxima.",
+[
+0
+]
+],
+[
+"O recorde que era um alerta",
+[
+"O ticket médio bateu recorde. Teve foto no grupo e aplauso. Só que, na mesma semana, a conversão despencou, e quase ninguém comentou.",
+"O movimento era o mesmo de sempre. Só que menos gente saía com sacola, e quem comprava levava as peças mais caras. O recorde contava a história de poucos clientes.",
+"Um número bonito pode esconder um feio. Por isso, eles precisam ser lidos juntos, como quem lê uma frase inteira, e não uma palavra só."
+],
+"Como ler os indicadores em conjunto e levar isso para uma reunião de 15 minutos.",
+"Faltavam os tamanhos médios. Quem não achava o seu saía sem dizer nada. Com a reposição, a conversão voltou, e o recorde deixou de esconder um problema.",
+"Número sozinho conta meia verdade.",
+[
+2
+]
+]
+],
+"avaliacao": [
+[
+"“Você é ótimo.” Ótimo em quê?",
+[
+"Foram doze meses de trabalho resumidos em uma frase: “Você é ótimo, continue assim”. O colaborador sorriu, agradeceu e saiu sem saber o que continuar.",
+"Na sala ao lado, outra pessoa ouviu: “Falta atitude”. Também saiu sem saber o que fazer. Uma ganhou um elogio vazio. A outra, uma crítica vazia.",
+"Avaliação boa funciona como espelho: a pessoa se enxerga no que é dito, porque reconhece os fatos."
+],
+"Para que serve a avaliação e como trocar impressões por evidências.",
+"No ciclo seguinte, a frase foi: “Em maio, você avisou da falta de material dois dias antes, e a produção não parou”. Ele não só entendeu. Fez de novo.",
+"Adjetivo agrada ou machuca. Fato ensina.",
+[
+0
+]
+],
+[
+"O cérebro adora um atalho",
+[
+"Ele chegou atrasado na primeira semana, em janeiro. Em novembro, já era um dos mais pontuais. Na hora da nota, o gestor escreveu: “precisa melhorar a pontualidade”.",
+"Não foi má-fé. Foi a primeira impressão, que ficou colada na memória e fez dez meses de fatos desaparecerem.",
+"Todos temos vieses. Quem acredita que não tem é quem corre mais risco. A saída não é ser perfeito: é ter um método que nos proteja de nós mesmos."
+],
+"Quais são as armadilhas mais comuns e como se proteger delas.",
+"O gestor abriu os registros do ano, leu tudo de novo e mudou a nota. Levou vinte minutos e evitou uma injustiça que duraria muito mais.",
+"Desconfie da nota que você deu rápido demais.",
+[
+0
+]
+],
+[
+"A conversa que ele adiou três vezes",
+[
+"Estava marcada para terça. Passou para quinta. Depois, para “semana que vem”. O gestor sabia que a conversa seria difícil e foi empurrando.",
+"Do outro lado, o colaborador percebeu. Em cada adiamento, imaginou uma notícia pior. Quando a conversa enfim aconteceu, ele já chegou na defensiva.",
+"Devolutiva difícil não fica mais fácil com o tempo. Fica mais fácil com preparo."
+],
+"Como preparar, conduzir e fechar uma devolutiva que gera mudança.",
+"O gestor pediu a autoavaliação primeiro, mostrou dois fatos e ouviu a discordância sem disputar. Terminaram com uma ação, um prazo e a data da próxima conversa.",
+"Clareza com respeito é a forma mais honesta de cuidado.",
+[
+1
+]
+],
+[
+"Um ano excelente e um erro em novembro",
+[
+"Otávio teve onze meses de um trabalho exemplar. Em novembro, errou feio, e todos ficaram sabendo. A avaliação é em dezembro.",
+"O erro é recente, está fresco e faz barulho. Os onze meses são silenciosos. Qual dos dois vai segurar a caneta na hora da nota?",
+"A decisão é sua. E Otávio vai se lembrar dela por muito tempo."
+],
+"Como aplicar tudo em um caso real, inclusive quando vem a pergunta que ninguém quer responder.",
+"A avaliação mostrou o ano inteiro: o que ele construiu, o erro, o que aprendeu. Otávio saiu sabendo que foi visto por completo. É assim que se avalia alguém com justiça.",
+"Avalie o filme, não a última cena.",
+[
+1,
+2
+]
+]
+],
+"inovacao": [
+[
+"A melhor ideia do ano custou uma fita adesiva",
+[
+"Durante meses, a equipe perdeu tempo procurando a caixa certa. Falou-se em sistema novo, em consultoria, em reforma. Tudo caro, tudo para depois.",
+"Um dia, quem trabalhava na separação colou fitas coloridas nas prateleiras. Uma cor para cada tipo de peça. Em uma manhã, a procura diminuiu.",
+"Inovar não é ter a ideia mais brilhante. É resolver um problema de verdade de um jeito melhor. E quem vive o problema costuma estar mais perto da solução."
+],
+"O que é inovar no dia a dia e por que tudo começa por descrever bem o problema.",
+"A fita colorida continua lá. Ninguém chamou de inovação na época. Só perceberam quando outro setor pediu para copiar.",
+"Apaixone-se pelo problema. A solução aparece.",
+[
+0
+]
+],
+[
+"O sábado em que mudaram tudo",
+[
+"A ideia era ótima: um novo layout para a loja inteira. A empolgação era tanta que resolveram fazer no sábado de maior movimento do mês.",
+"Clientes perdidos, equipe perdida, peças perdidas. No domingo, voltaram tudo para o lugar e concluíram: “layout novo não funciona”.",
+"A ideia podia ser boa. O teste é que foi grande demais. Quando se aposta tudo de uma vez, um tropeço enterra até uma ideia certa."
+],
+"Como testar pequeno, barato e rápido, para aprender sem se machucar.",
+"Meses depois, mudaram só um canto, em uma terça tranquila, medindo antes e depois. O teste mostrou um ajuste. Aí, sim, a mudança completa deu certo.",
+"Erre pequeno, aprenda rápido, cresça com segurança.",
+[
+1
+]
+],
+[
+"Não tem tecido suficiente. Que sorte",
+[
+"Restavam onze pedaços de linho, nenhum do mesmo tamanho. Para fazer a peça planejada, faltava tecido. A primeira reação foi frustração.",
+"Então a pergunta virou do avesso. Em vez de “do que eu preciso?”, alguém perguntou: “o que dá para fazer com isto aqui?”.",
+"Na moda circular, o limite não é inimigo da criação. É o ponto de partida. As ideias mais originais nascem justamente onde falta alguma coisa."
+],
+"Como usar limites, clientes e causas como fonte de ideias.",
+"Os onze pedaços viraram uma peça assimétrica que ninguém teria desenhado com tecido sobrando. O que faltava foi o que a tornou única.",
+"Troque “do que eu preciso?” por “o que eu tenho?”.",
+[
+1
+]
+],
+[
+"O teste deu certo. Mais ou menos",
+[
+"Primeira semana de teste do novo jeito de separar as peças. O tempo caiu, e a equipe comemorou. Aí alguém trouxe o outro número: os erros de cor aumentaram.",
+"Dá para fingir que não viu. Dá para desistir de tudo. Ou dá para fazer o que quem inova de verdade faz: olhar para o resultado inteiro, sem se apegar à própria ideia.",
+"O laboratório está aberto, e a decisão é sua."
+],
+"Como escrever um teste, gerar ideias em grupo e decidir com o resultado na mão.",
+"Um ajuste na etiqueta de cor, testado por mais uma semana, resolveu os erros sem perder o tempo ganho. A segunda versão foi melhor do que a primeira, como quase sempre acontece.",
+"Resultado misto não é fracasso. É a próxima versão pedindo passagem.",
+[
+2
+]
+]
+],
+"lentes": [
+[
+"O herói cansado",
+[
+"Valter resolve tudo. Falta sacola? Ele busca. O sistema travou? Ele reinicia. Um cliente reclamou? Ele atende. No fim do dia, está exausto e orgulhoso: “sem mim, isto aqui para”.",
+"A frase tem um problema escondido. Se tudo para sem ele, então nada foi construído. E as sacolas vão faltar de novo na semana que vem.",
+"Apagar incêndio dá sensação de utilidade. Descobrir quem deixa o fogão ligado muda a história."
+],
+"Quais são as três formas de olhar para o mesmo problema e quando usar cada uma.",
+"Valter parou meia hora e combinou um aviso de estoque mínimo. Desde então, as sacolas não faltaram mais. Ele deixou de ser herói e virou líder.",
+"Quem só apaga incêndio nunca descobre onde começa o fogo.",
+[
+0
+]
+],
+[
+"A decisão tomada no corredor",
+[
+"“Pode fazer?”, perguntaram, andando. “Pode”, ele respondeu, andando também. Foram quatro segundos.",
+"A decisão custou duas semanas de retrabalho, porque ninguém perguntou quem seria afetado. Não faltou inteligência. Faltou uma pausa.",
+"Nem toda decisão pede reunião. Mas toda decisão merece uma pergunta: se der errado, dá para desfazer?"
+],
+"Como decidir melhor, mesmo com pressa, e quais armadilhas evitar.",
+"Hoje ele responde: “É para agora ou pode esperar uma hora?”. Quase sempre pode. E quase sempre, nessa hora, aparece uma opção melhor.",
+"Decida rápido o que dá para desfazer. Pense bem no resto.",
+[
+1
+]
+],
+[
+"A meta estava na parede. Ninguém sabia o que era",
+[
+"O quadro era bonito: “Ser referência em moda circular”. Ficava ao lado do relógio de ponto. Perguntaram a uma pessoa do estoque o que aquilo mudava no dia dela. “Nada, eu separo caixa.”",
+"Ela separava, sem saber, o material que virava a peça mais vendida da loja. A estratégia passava pelas mãos dela todos os dias, e ninguém tinha contado.",
+"Estratégia que não chega à segunda-feira é só decoração."
+],
+"Como traduzir o objetivo maior em rotina e proteger as prioridades.",
+"O líder levou uma peça pronta até o estoque e mostrou onde estava o tecido que ela tinha separado. A partir dali, as caixas nunca mais foram “só caixas”.",
+"Explique o porquê, e o como melhora sozinho.",
+[
+1
+]
+],
+[
+"O pedido chegou na quinta. O evento é no sábado",
+[
+"A diretoria quer um evento no sábado. A ideia é boa. A equipe já fez hora extra na semana passada, e você sabe que o “sim” automático vai sair caro.",
+"Dizer “não dá” fecha a conversa. Dizer “claro” fecha os olhos. Entre os dois, existe a resposta de quem pensa com as três lentes.",
+"Respire. A sala de decisões é sua."
+],
+"Como reservar tempo para pensar, comunicar uma decisão e negociar com clareza.",
+"Você mostrou a carga da equipe, propôs um formato menor e perguntou qual entrega podia esperar. A diretoria escolheu, com informação na mão. Ninguém foi pego de surpresa.",
+"Líder não entrega só respostas. Entrega opções.",
+[
+2
+]
+]
+],
+"soft": [
+[
+"Ele disse “tudo bem”. Não estava",
+[
+"Marcos respondeu “tudo bem” olhando para o chão. A líder, digitando no celular, ouviu as palavras e perdeu a resposta.",
+"Duas semanas depois, ele disse de outro jeito: “Não estou dando conta”. Foi preciso coragem para falar. Agora era preciso presença para ouvir.",
+"Ouvir é automático. Escutar é uma decisão: largar o que está na mão, olhar e aguentar o silêncio até a outra pessoa terminar."
+],
+"O que é escuta de verdade e como a empatia funciona sem abrir mão dos limites.",
+"A líder guardou o celular e perguntou: “Me conta o que está mais pesado”. Ele falou por cinco minutos. Ela falou por um. Foi a conversa mais útil do mês.",
+"A pessoa percebe quando você escuta com o corpo inteiro.",
+[
+1
+]
+],
+[
+"O bom-dia que estragou a manhã",
+[
+"Ele entrou sem cumprimentar ninguém. Tinha brigado com o banco no telefone. A equipe não sabia disso. Só viu o rosto fechado e concluiu: “o que foi que a gente fez?”.",
+"Às nove, todos falavam baixo. Às dez, ninguém mais perguntava nada. Um erro pequeno passou, porque ninguém quis incomodar.",
+"Emoção de líder se espalha como cheiro de café. A diferença é que você pode escolher o que vai servir."
+],
+"Como perceber a emoção antes de reagir e influenciar sem depender do cargo.",
+"No dia seguinte, ele avisou logo na chegada: “Estou preocupado com um assunto meu, não é com vocês”. Foram dez segundos. O ambiente respirou.",
+"Você não controla o que sente. Escolhe o que faz com isso.",
+[
+0
+]
+],
+[
+"Seis pessoas talentosas e nenhum time",
+[
+"Cada um fazia bem a sua parte. A peça saía bonita da costura e parava na revisão, que não sabia da urgência. A revisão liberava, e a loja não tinha espaço. Todos certos, e o resultado errado.",
+"“Eu fiz o meu” era a frase mais repetida da semana. É uma frase verdadeira. E é exatamente o que separa um grupo de uma equipe.",
+"Time não é gente boa no mesmo lugar. É gente que sabe do que o outro precisa para acertar."
+],
+"O que faz um grupo virar equipe e por que a segurança para falar muda o resultado.",
+"Bastaram cinco minutos por dia, em pé, com uma pergunta só: “O que você precisa de alguém daqui hoje?”. As peças pararam de esperar.",
+"Fazer a sua parte é o começo. Passar bem a bola é o jogo.",
+[
+0
+]
+],
+[
+"Você errou com Nelson. E todo mundo viu",
+[
+"Foi um dia ruim. Nelson fez uma pergunta simples, e a sua resposta saiu atravessada, na frente de todos. O silêncio que veio depois você ainda lembra.",
+"Ninguém comentou nada. Mas, na reunião seguinte, Nelson não abriu a boca. E outros dois também falaram menos.",
+"Todo líder erra. O que a equipe guarda na memória não é o erro. É o que veio depois dele."
+],
+"Como pedir desculpas, dar voz aos mais quietos e reconstruir a confiança. O próximo passo é seu.",
+"Você reconheceu o erro diante das mesmas pessoas que o viram e abriu espaço para Nelson falar. A ideia dele resolveu um problema antigo. Quase se perdeu por causa de uma resposta atravessada.",
+"Desculpa boa não tem “mas”.",
+[
+1,
+2
+]
+]
+],
+"inspira": [
+[
+"Duas pessoas, a mesma costura",
+[
+"Perguntaram a duas pessoas do ateliê o que elas faziam. A primeira respondeu: “Costuro bolso”. A segunda, na máquina ao lado: “Dou uma vida nova a roupas que iam para o lixo”.",
+"Mesma máquina, mesmo bolso, mesma hora do dia. Adivinhe qual das duas percebia primeiro um ponto fora do lugar?",
+"A diferença não estava no salário nem no talento. Estava em alguém, um dia, ter explicado para que aquilo servia."
+],
+"Como dar sentido ao trabalho de todo dia, sem discurso pronto.",
+"O líder passou a levar as fotos dos clientes usando as peças, com autorização, para o ateliê. A primeira pessoa olhou uma delas e disse: “Esse bolso é meu”.",
+"Ninguém se apaixona por tarefa. As pessoas se apaixonam por motivo.",
+[
+0
+]
+],
+[
+"Sérgio parou de cantar",
+[
+"Sérgio cantava enquanto trabalhava. Desafinado, alegre, conhecido por todos. Numa segunda-feira, não cantou. Na terça, também não.",
+"O líder pensou em uma premiação, um lanche, uma frase motivacional no grupo. Antes de comprar o bolo, resolveu perguntar.",
+"Muita gente tenta acender a motivação dos outros. Às vezes, basta descobrir o que a está apagando."
+],
+"O que move as pessoas de verdade e o que tira a vontade delas.",
+"Sérgio fazia a mesma coisa há quatro anos e se sentia parado. Vocês combinaram um novo aprendizado, com data para começar. Na sexta, alguém ouviu um refrão desafinado no fundo do ateliê.",
+"Antes de motivar, pare de desmotivar.",
+[
+1
+]
+],
+[
+"“Parabéns, equipe!” E ninguém se sentiu parabenizado",
+[
+"A mensagem chegou às 18h: “Parabéns, equipe! Vocês são demais!”. Doze pessoas viram. Três reagiram com um dedo para cima. Ninguém sabia o que tinha feito de bom.",
+"No mesmo dia, uma pessoa tinha ficado de joelhos no provador para acertar a barra de um cliente apressado. Ninguém comentou.",
+"Elogio genérico é como roupa de tamanho único: serve em todos e não veste bem em ninguém."
+],
+"Como reconhecer de um jeito que a pessoa lembre daqui a um ano.",
+"No dia seguinte, o líder foi até ela: “Vi você acertar aquela barra. O cliente saiu dizendo que nunca foi tão bem atendido”. Ela contou para a família no jantar.",
+"Reconhecer é provar que você estava olhando.",
+[
+1
+]
+],
+[
+"A meta não veio. A equipe está olhando para você",
+[
+"Último dia do mês, loja fechada. O número final aparece na tela: faltou pouco, mas faltou. Ninguém fala. Um a um, todos olham para você.",
+"Você pode culpar o mercado. Pode dizer que está tudo ótimo. Pode cobrar ali mesmo, com todos cansados.",
+"É nos dias ruins que a equipe descobre que tipo de líder tem. O próximo minuto é seu."
+],
+"Como contar histórias que marcam e inspirar quando o dia não ajuda.",
+"Você disse a verdade, reconheceu o esforço e combinou um primeiro passo para a manhã seguinte. Ninguém saiu feliz com o número. Todos saíram com vontade de voltar.",
+"Inspirar não é animar. É dar um próximo passo.",
+[
+2
+]
+]
+],
+"transforma": [
+[
+"O chefe que saiu de férias",
+[
+"Dois gerentes tiraram férias no mesmo mês. Na loja do primeiro, o telefone dele tocou onze vezes no primeiro dia. Na do segundo, nenhuma.",
+"O primeiro contava isso com orgulho: “eles não vivem sem mim”. O segundo voltou e encontrou um processo melhor do que o que tinha deixado.",
+"Um tinha seguidores. O outro tinha formado gente capaz de decidir. É dessa diferença que trata a liderança transformacional."
+],
+"O que separa trocar de transformar e quais são os quatro pilares.",
+"O segundo gerente não fez mágica. Passou meses perguntando “o que você faria?” antes de responder. Quando saiu, a equipe já sabia.",
+"Seu sucesso aparece quando você não está na sala.",
+[
+0
+]
+],
+[
+"“Sempre foi assim”",
+[
+"Uma pessoa nova pergunta por que as peças são separadas por fornecedor, se a loja vende por tamanho. Alguém responde: “Sempre foi assim”.",
+"Ela se cala. Em um mês, já não pergunta mais nada. Em três, vai repetir a mesma frase para quem chegar.",
+"“Sempre foi assim” é a forma mais educada de fechar uma porta. E, atrás dela, às vezes está a melhor ideia do ano."
+],
+"Como abrir espaço para perguntas, ideias e erros que ensinam.",
+"O líder disse: “Boa pergunta. Vamos testar em uma arara?”. O teste mostrou que ela tinha razão em parte. E a parte certa já valeu a semana.",
+"Quem chega novo enxerga o que o costume escondeu.",
+[
+1
+]
+],
+[
+"A mudança anunciada às 17h58",
+[
+"O comunicado chegou dois minutos antes do fim do expediente: “A partir de amanhã, o processo muda”. Sem motivo, sem treino, sem ninguém para perguntar.",
+"No dia seguinte, metade fez do jeito novo, metade do jeito antigo, e todos reclamaram. Chamaram aquilo de resistência.",
+"Não era resistência à mudança. Era resistência a ser mudado sem ser avisado."
+],
+"Como conduzir uma mudança do primeiro aviso até virar hábito.",
+"Na mudança seguinte, a conversa veio antes do comunicado: o motivo, o que mudaria para cada um e uma semana de teste. As mesmas pessoas ajudaram a melhorar o processo.",
+"As pessoas apoiam o que ajudam a construir.",
+[
+0
+]
+],
+[
+"Reginaldo disse que não vai usar",
+[
+"O novo sistema de estoque começa na segunda. Reginaldo, o mais antigo da equipe, cruzou os braços: “Não vou usar”. Quem estava em volta concordou em silêncio.",
+"Ele conhece cada prateleira de memória. E todos escutam o que ele diz.",
+"Você pode ver um obstáculo. Ou pode ver a pessoa mais importante desse projeto."
+],
+"Como planejar uma mudança em uma página e transformar resistência em parceria.",
+"O que Reginaldo tinha era medo de errar na frente dos outros. Treinou antes, sugeriu ajustes, e foi ele quem ensinou os colegas. O sistema ficou. Desta vez, ficou mesmo.",
+"Quem mais resiste pode ser quem mais conhece.",
+[
+2
+]
+]
+],
+"auto": [
+[
+"O elogio que escondia uma lacuna",
+[
+"“Ninguém resolve tão rápido quanto você.” Jonas, gerente de loja, ouviu isso por anos e gostava. Até o dia em que perguntou à equipe o que poderia melhorar.",
+"Depois de um silêncio, alguém falou: “Você resolve tão rápido que a gente não aprende”.",
+"Doeu por um minuto. Depois, fez sentido. O ponto forte dele, usado sem medida, tinha virado o limite do time. Nenhum espelho mostra isso. Só outra pessoa."
+],
+"Como descobrir as próprias lacunas sem se culpar e usar as suas forças a favor.",
+"Jonas começou a esperar um pouco antes de responder. A equipe começou a responder por ele. Os dois lados cresceram com dez segundos de silêncio.",
+"Lacuna não é defeito. É endereço.",
+[
+0
+]
+],
+[
+"A frase que ele levou para casa",
+[
+"“Nas reuniões, você corta as pessoas.” Quem disse foi um colega, em particular, com cuidado. Mesmo assim, a vontade era explicar: “É que o tempo é curto”.",
+"Ele quase explicou. Em vez disso, perguntou: “Você lembra de um exemplo?”. O colega lembrou de três.",
+"Feedback é um presente mal embrulhado. Quem reclama do papel não chega a ver o que tem dentro."
+],
+"Como receber feedback, pedir mentoria e aprender com quem já passou por ali.",
+"Na reunião seguinte, ele anotou em vez de interromper. No fim, o colega sorriu de longe. Ninguém mais percebeu, e tudo bem.",
+"Troque a justificativa por uma pergunta.",
+[
+1
+]
+],
+[
+"Dez minutos por dia",
+[
+"Ele comprou três livros, assinou dois cursos e montou uma planilha colorida. Em duas semanas, não tinha feito nada, e agora ainda sentia culpa.",
+"Uma colega fez diferente: dez minutos por dia, no mesmo horário, sobre um único tema. Sem planilha, sem anúncio.",
+"No fim de dois meses, ela conduzia a conversa que ele ainda pretendia estudar. O tamanho do passo importa menos do que a repetição dele."
+],
+"Como criar um hábito pequeno que continua de pé e melhorar em ciclos.",
+"Ele guardou a planilha e escolheu uma coisa só. Começou pequeno a ponto de parecer bobo. Foi a primeira vez que chegou à terceira semana.",
+"O pouco repetido vence o muito abandonado.",
+[
+1
+]
+],
+[
+"Na terceira semana, você falhou",
+[
+"Quinze dias perfeitos. Aí veio a semana de balanço, a loja cheia, uma noite mal dormida. Você pulou um dia. Depois, pulou outro.",
+"A voz de dentro já preparou o discurso: “eu sabia que não ia conseguir”. Ela parece realista. Só está cansada.",
+"Todo plano encontra uma semana difícil. O que decide o resultado não é a falha. É o que você faz no dia seguinte."
+],
+"Como montar o seu plano de 30 dias e retomar sem recomeçar do zero.",
+"Você diminuiu o passo e voltou no dia seguinte. No fim do mês, tinha praticado na maior parte dos dias. Um mês antes, eram zero.",
+"Falhar um dia é humano. Voltar no outro é método.",
+[
+2
+]
+]
+]
+}))v.forEach((h,i)=>CURSOS[k].F[i].h=h);
+
+/* Vídeos do YouTube dentro das fases. Modelo: VIDEOS.coleta={0:['CÓDIGO','Título do vídeo','Nome do canal']}, onde 0 é a primeira fase.
+   O código é o que vem depois de watch?v= no endereço do vídeo. */
+const VIDEOS={};

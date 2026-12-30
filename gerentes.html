@@ -187,7 +187,7 @@ svg text{font-family:var(--font);font-weight:700}
 <div id="menu" hidden></div>
 <div id="gira">Para ver maior, gire o celular</div>
 <div id="bar"><div id="track"><div id="fill"></div></div><div id="ctl"><span id="where"></span>
-<button id="b-prev">Voltar</button><button id="b-next">Avançar</button><button id="b-menu" hidden>Módulos</button><button id="b-notes" hidden>Notas</button><button id="b-full">Tela cheia</button></div></div>
+<button id="b-casa" hidden>Página inicial</button><button id="b-prev">Voltar</button><button id="b-next">Avançar</button><button id="b-menu" hidden>Módulos</button><button id="b-notes" hidden>Notas</button><button id="b-full">Tela cheia</button></div></div>
 <script>
 {
 const LOGO='img/logo.png';
@@ -387,7 +387,7 @@ const PES=MOD?le('muda-pessoa-v1'):null,CH='muda-gl-'+MOD+'@'+(PES?PES.nome.trim
 const PROG=MOD===8?'':'Gerentes de Loja';
 if(MOD){const nome=chapters[MOD].replace(/^Treinamento \d\. /,''),m=scenes.filter(s=>s.c===MOD),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  const msg=`Olá, RH! Concluí o treinamento ${nome}, da Oficina Muda.\n\n${PES?`Nome completo: ${PES.nome}\n`:''}Data de conclusão: ${new Date().toLocaleDateString('pt-BR')}\n\nGostaria de solicitar o meu certificado. Agradeço desde já!`;
- scenes.length=0;scenes.push(...m,{c:MOD,n:'Fim do módulo.',h:`<div class="full foto"><img class="zoom" src="${FOTOS.tecidos}" alt="${ALT.tecidos}"></div><div class="left" style="width:800px"><h1 class="up" style="font-size:92px">Parabéns${PES?', '+esc(PES.nome.split(' ')[0]):''}! Treinamento concluído</h1><p class="up" style="--d:.2s;font-size:42px">Você terminou <b>${nome}</b>.${PROG?` Ele já conta para o certificado do programa <b>${PROG}</b>.`:' Entre em contato com o RH para receber o seu certificado.'}</p>${PROG?'<p class="ban up" style="--d:.35s">Toque em Voltar, no alto da tela, e faça os outros na ordem que quiser. O certificado sai quando todos estiverem concluídos.</p>':`<p class="up" style="--d:.35s"><a class="zap" target="_blank" rel="noopener" href="https://wa.me/5521967602566?text=${encodeURIComponent(msg)}">Pedir meu certificado no WhatsApp</a></p>`}</div>`+logo})}
+ scenes.length=0;scenes.push(...m,{c:MOD,n:'Fim do módulo.',h:`<div class="full foto"><img class="zoom" src="${FOTOS.tecidos}" alt="${ALT.tecidos}"></div><div class="left" style="width:800px"><h1 class="up" style="font-size:92px">Parabéns${PES?', '+esc(PES.nome.split(' ')[0]):''}! Treinamento concluído</h1><p class="up" style="--d:.2s;font-size:42px">Você terminou <b>${nome}</b>.${PROG?` Ele já conta para o certificado do programa <b>${PROG}</b>.`:' Entre em contato com o RH para receber o seu certificado.'}</p>${PROG?'<p class="ban up" style="--d:.35s">Faça os outros na ordem que quiser. O certificado sai quando todos estiverem concluídos.</p>':`<p class="up" style="--d:.35s"><a class="zap" target="_blank" rel="noopener" href="https://wa.me/5521967602566?text=${encodeURIComponent(msg)}">Pedir meu certificado no WhatsApp</a></p>`}<p class="up" style="--d:.5s;margin-top:34px"><button data-casa>Página inicial</button></p></div>`+logo})}
 /* ---------- navegação ---------- */
 const $=i=>document.getElementById(i),stage=$('stage'),notes=$('notes'),bar=$('bar'),menu=$('menu');
 let i=0,step=0,max=0,timer,act=null;
@@ -412,8 +412,9 @@ const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.tr
 const toggle=()=>{notes.hidden=!notes.hidden},mods=()=>{menu.hidden=!menu.hidden};
 const full=()=>{try{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();r&&r.catch(()=>{})}catch(e){}};
 document.body.addEventListener('click',e=>{if(e.target.closest('#bar,#notes,#menu,a'))return;const b=e.target.closest('#stage button');
- if(!b)return move(1);if(b.dataset.o)answer(b);else if('again'in b.dataset){act.k=0;quiz()}else if(b.dataset.go)go(scenes.findIndex(s=>s.c===+b.dataset.go));
+ if(!b)return move(1);if('casa'in b.dataset)casa();else if(b.dataset.o)answer(b);else if('again'in b.dataset){act.k=0;quiz()}else if(b.dataset.go)go(scenes.findIndex(s=>s.c===+b.dataset.go));
  else if(b.dataset.f){stage.querySelectorAll(`[data-f="${b.dataset.f}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+const casa=()=>{if(parent!==window)parent.postMessage({sair:1},'*');else location.href='./'};$('b-casa').onclick=casa;$('b-casa').hidden=!MOD;
 $('b-prev').onclick=()=>move(-1);$('b-next').onclick=()=>move(1);$('b-notes').onclick=toggle;$('b-menu').onclick=mods;$('b-full').onclick=full;
 addEventListener('keydown',e=>{const k=e.key;if(k==='Escape'){menu.hidden=true;return}if(k==='m'||k==='M')return MOD?0:mods();if(!menu.hidden)return;
  if(e.target.tagName==='BUTTON'&&(k===' '||k==='Enter'))return;
