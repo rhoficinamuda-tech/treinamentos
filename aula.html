@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pacote Office, Oficina Muda</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="jogo.css?v=202701011237">
+<style>
+.aula{max-width:1000px;margin:0 auto;padding:28px max(16px,3vw) 64px}.aula h1{font-size:clamp(38px,5.4vw,60px);color:var(--mar);margin:4px 0 20px}.aula .sel{color:var(--mar);font-weight:700;margin:0}
+.aula .pra{background:var(--cl);border-radius:18px;padding:22px 26px;margin:24px 0}.aula .pra h2{font-size:32px;color:var(--mar);margin-bottom:8px}.aula .pra p{margin:0}
+.aula .fei{background:var(--our);color:var(--ink);border-radius:18px;padding:22px 26px;margin:24px 0}.aula .fei h2{font-size:34px;color:var(--mar);margin-bottom:8px}.aula .fei p{margin:0}
+.acs{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* Pacote Office: 5 blocos independentes, sem jogo. Cada aula: [nível, título, vídeo, canal, minutos, resumo, o que vai ver, prática]
+   O código do vídeo é o que vem depois de watch?v= no YouTube. */
+const OFFICE=[
+{id:'word',pre:'wd',n:'Word',h:3,cor:'#713127',ic:'FaFileWord',ft:'palma',t:'Seis aulas em vídeo, da primeira página à mala direta.',a:[
+['Básico','Word do começo','HovyNge1v54','Léo Matos',76,'Uma aula completa para quem está abrindo o Word pela primeira vez.',['Conhecer a tela e as ferramentas do Word','Criar, salvar e abrir um documento','Dar os primeiros passos na formatação'],'Abra um documento novo, escreva três linhas sobre o seu trabalho e salve com um nome fácil de achar.'],
+['Básico','Formatação de textos','dPpP0FwnFsY','Thiago Ladislau',21,'Deixar o texto do Word claro, organizado e agradável de ler.',['Mudar letra, tamanho e destaque','Alinhar e espaçar parágrafos','Deixar o texto com a mesma aparência do começo ao fim'],'Pegue um comunicado antigo e melhore o título, os espaços e o alinhamento.'],
+['Intermediário','Como criar e formatar tabelas','15oovZD3D6M','Grupo Ninja',10,'Organizar informações em linhas e colunas dentro do Word.',['Inserir uma tabela','Ajustar linhas e colunas','Formatar a tabela para facilitar a leitura'],'Monte uma tabela com as tarefas da sua semana: dia, tarefa e responsável.'],
+['Intermediário','Sumário automático','-5gO3Bacnrw','Magno, Bora Fazer!',3,'Criar no Word um sumário que o próprio programa preenche.',['Preparar os títulos do documento','Inserir o sumário automático','Atualizar o sumário quando o texto mudar'],'Crie um documento com três títulos e insira o sumário. Depois mude um título e atualize.'],
+['Avançado','Lista de figuras e de tabelas','UOif0t7eHAg','Marcelo Zanetti',6,'Numerar imagens e tabelas do Word e gerar a lista de todas elas.',['Colocar legenda em figuras e tabelas','Gerar a lista automática','Usar o recurso em manuais e relatórios longos'],'Coloque duas imagens com legenda em um documento e gere a lista de figuras.'],
+['Avançado','Mala direta passo a passo','BEVUoxow1Q0','Sniper do Excel',6,'Fazer um só modelo no Word e gerar um documento para cada pessoa.',['Ligar o Word a uma lista de nomes','Inserir os campos que mudam','Gerar todos os documentos de uma vez'],'Com três nomes inventados em uma planilha, gere três convites personalizados.']]},
+{id:'excel',pre:'ex',n:'Excel',h:4,cor:'#5f7254',ic:'FaFileExcel',ft:'flor',t:'Oito aulas em vídeo, da primeira célula ao painel e às macros.',a:[
+['Básico','Excel básico, parte 1','CAo1_I_COPk','Atuar Cursos',20,'Entender como o Excel funciona antes de começar a calcular.',['Linhas, colunas e células','Diferença entre abas, planilhas e pastas de trabalho','Andar pela planilha com rapidez'],'Abra uma planilha e encontre a célula C10. Depois volte ao início com um atalho.'],
+['Básico','Excel básico, parte 2','cBQjH47rq-M','Atuar Cursos',23,'Organizar e formatar dados no Excel, com atalhos que poupam tempo.',['Separar dados que vieram juntos','Destacar títulos e acertar datas','Selecionar muitos dados sem usar o mouse'],'Digite uma lista com cinco peças e suas datas de entrada. Formate o título e as datas.'],
+['Básico','Como fazer uma planilha','2SiqZeXKGOQ','Curso de Excel Online',16,'Montar uma planilha do Excel do zero, passo a passo.',['Planejar as colunas','Preencher e formatar os dados','Deixar a planilha pronta para usar'],'Monte uma planilha simples do seu setor com data, item, quantidade e observação.'],
+['Intermediário','Trancamento de células','zz8CP-XiW0g','Atuar Cursos',22,'Copiar fórmulas do Excel sem que a referência saia do lugar.',['Por que a fórmula muda quando é copiada','Travar a célula com o cifrão','Quando travar a linha, a coluna ou as duas'],'Coloque um desconto em uma célula e calcule o novo preço de cinco peças usando essa mesma célula.'],
+['Intermediário','PROCV, PROCX e PROCH','OAcKN6PxIAI','Hashtag Treinamentos',25,'Fazer o Excel buscar uma informação em outra tabela por você.',['Buscar na vertical com PROCV','Buscar na horizontal com PROCH','Buscar nos dois sentidos com PROCX'],'Crie uma tabela de códigos e preços. Em outra área, digite o código e faça o preço aparecer.'],
+['Intermediário','Tabela dinâmica','45JpMj8kQDU','Hashtag Treinamentos',20,'Resumir no Excel centenas de linhas em poucos cliques.',['Preparar a base de dados','Montar a tabela dinâmica','Mudar o resumo sem refazer a planilha'],'Com uma lista de vendas fictícia, descubra o total por loja e depois por mês.'],
+['Avançado','Dashboard moderno','tQ0S9SVnsYc','Excelente João',16,'Transformar números do Excel em um painel fácil de entender.',['Organizar os dados do painel','Montar os gráficos','Cuidar do visual para a leitura ser rápida'],'Escolha três números importantes da sua área e monte um painel com eles.'],
+['Avançado','Como criar macros','UcojEKRV4n0','Hashtag Treinamentos',6,'Gravar uma tarefa repetida no Excel e fazer tudo com um clique.',['O que é uma macro','Usar o gravador de macros','Criar um botão para executar'],'Grave uma macro que formata o título de uma planilha de teste. Nunca abra macros de arquivos que você não conhece.']]},
+{id:'powerpoint',pre:'pp',n:'PowerPoint',h:3,cor:'#cb4f36',ic:'FaFilePowerpoint',ft:'preto',t:'Seis aulas em vídeo, do primeiro slide às apresentações com movimento.',a:[
+['Básico','PowerPoint do zero','HKSFMbT3n1A','Nespol',38,'Uma aula para quem nunca montou uma apresentação no PowerPoint.',['Conhecer a tela do programa','Criar e organizar os slides','Inserir textos e imagens'],'Crie três slides: quem é você, o que o seu setor faz e um resultado de que você se orgulha.'],
+['Básico','O básico completo','jqoKbne_sZE','Tudo Sem Firulas, Minimiza',20,'Reforçar a base do PowerPoint e ganhar mais segurança.',['Rever as ferramentas principais','Montar slides mais limpos','Apresentar com mais confiança'],'Pegue um slide cheio de texto e deixe só a ideia principal.'],
+['Intermediário','Slide mestre','JTvpoKRfgKM','Alessandro Trovato',6,'Definir o padrão do PowerPoint uma vez só, para todos os slides.',['O que é o slide mestre','Aplicar o mesmo padrão a todos os slides','Mudar tudo de uma vez'],'Coloque o nome do seu setor no slide mestre e veja aparecer em toda a apresentação.'],
+['Intermediário','Transições e animações','lJydNs7LGWA','Tudo Sem Firulas, Minimiza',10,'Usar o movimento no PowerPoint a favor da explicação.',['Passar de um slide para outro','Animar textos e imagens','Conhecer a transição Transformar'],'Escolha uma única transição e aplique em uma apresentação de três slides.'],
+['Avançado','Efeito de zoom','HPnTSsnAY_k','Office Nerd',24,'Criar no PowerPoint uma apresentação que vai e volta entre os assuntos.',['O que é o efeito de zoom','Montar um slide de início com atalhos','Navegar entre os assuntos sem perder a ordem'],'Monte um slide inicial com três temas e use o zoom para abrir cada um.'],
+['Avançado','Recursos para ir além','m5IcSBAfvD0','Tudo Sem Firulas, Minimiza',12,'Conhecer recursos do PowerPoint que melhoram muito o resultado.',['Descobrir recursos pouco usados','Melhorar o visual dos slides','Escolher o recurso certo para cada mensagem'],'Escolha um recurso da aula e use na sua próxima apresentação.']]},
+{id:'outlook',pre:'ot',n:'Outlook',h:3,cor:'#f1b241',ic:'FaEnvelope',ft:'home-m',t:'Sete aulas em vídeo, do primeiro e-mail às regras automáticas.',a:[
+['Básico','Como usar o Outlook','VgqTYcHz8W0','SquadHub',19,'Conhecer o Outlook e cuidar bem dos e-mails do dia a dia.',['Conhecer a tela do Outlook','Escrever, responder e encaminhar','Usar o básico da agenda'],'Escreva um e-mail para você mesmo com assunto claro, três linhas e um anexo.'],
+['Básico','Tutorial para iniciantes','6fZubj8Xj0E','Me Ensina',24,'Praticar as funções principais do Outlook com mais calma.',['Rever o envio e a resposta de e-mails','Organizar a caixa de entrada','Conhecer as configurações principais'],'Crie a sua assinatura com nome, cargo e setor.'],
+['Intermediário','Fixar, sinalizar e adiar e-mails','qF66l4bYo7U','Mario Trentim',8,'Três funções do Outlook para não esquecer nenhuma mensagem.',['Fixar o que é importante no topo','Sinalizar o que precisa de retorno','Adiar o que pode ficar para depois'],'Fixe um e-mail importante e sinalize outro que ainda precisa de resposta.'],
+['Intermediário','6 dicas para o calendário','Pax5b60OlsA','Você Mais Tech',7,'Usar o calendário do Outlook para organizar reuniões e prazos.',['Criar compromissos e reuniões','Usar lembretes','Enxergar melhor a sua semana'],'Reserve na agenda um horário da próxima semana para a sua tarefa mais importante.'],
+['Avançado','Pastas, etiquetas e regras','T5h-nUfXje8','SquadHub',32,'Fazer o Outlook organizar a caixa de entrada sozinho.',['Criar pastas que fazem sentido','Separar mensagens por etiquetas','Criar regras automáticas'],'Crie uma pasta e uma regra para um tipo de e-mail que você recebe toda semana.'],
+['Avançado','E-mails, calendário e tarefas','uXiiwn90ApE','SquadHub',19,'Juntar e-mail, agenda e tarefas do Outlook em uma rotina só.',['Ganhar tempo com os e-mails','Planejar a semana no calendário','Acompanhar tarefas e prazos'],'Transforme um e-mail da sua caixa em uma tarefa com prazo.'],
+['Avançado','Automação do Outlook','M_bdMY2FLvY','SquadHub',9,'Ligar o Outlook a outros programas e reduzir o trabalho repetido.',['O que dá para automatizar','Como funciona a integração','Por onde começar'],'Anote uma tarefa repetida que envolve e-mail. Antes de ligar qualquer integração à conta da empresa, fale com quem cuida da tecnologia.']]},
+{id:'copilot',pre:'cl',n:'Copilot',h:3,cor:'#b99678',ic:'FaMagic',ft:'tecidos',t:'Seis aulas em vídeo, do primeiro pedido à criação de agentes. Alguns recursos dependem do tipo de licença.',a:[
+['Básico','Como usar o Copilot','iGGiwhCgpAo','SquadHub',18,'Conhecer o Copilot e aprender a fazer bons pedidos.',['O que o Copilot faz','Como montar um bom pedido','Como aplicar no trabalho'],'Peça ao Copilot um aviso curto sobre a organização do estoque. Confira o texto antes de usar.'],
+['Básico','Guia do Copilot 2026','edFZGoer-lQ','Karine Lago',21,'Uma visão geral do Copilot e de onde ele aparece.',['Conhecer as versões do Copilot','Encontrar as funções principais','Saber o que esperar da ferramenta'],'Escolha uma tarefa da sua semana e anote como o Copilot poderia ajudar.'],
+['Intermediário','Copilot no Excel, Word e PowerPoint','WyqTP4csTvQ','Hashtag Treinamentos',16,'Usar o Copilot dentro dos programas que você já conhece.',['Pedir ajuda com textos no Word','Trabalhar com dados no Excel','Criar slides no PowerPoint'],'Se a sua licença permitir, peça um resumo de um documento sem dados pessoais.'],
+['Intermediário','Copilot em 2026, tutorial completo','xy3vEWO1dzw','SquadHub',23,'Rever o Copilot com recursos mais recentes e novos exemplos.',['Conhecer a versão mais recente','Ver o uso em tarefas de trabalho','Melhorar os seus pedidos'],'Faça o mesmo pedido de duas formas: uma curta e outra com contexto. Compare as respostas.'],
+['Avançado','Recursos pouco usados','pFXJBAG7UdQ','Amanda Moita',26,'Descobrir funções do Copilot que muita gente ainda não conhece.',['Conhecer funções menos óbvias','Escolher as que servem para a sua área','Testar com segurança'],'Escolha um recurso da aula e teste em uma tarefa simples.'],
+['Avançado','Como criar agentes de IA','u1KArnickt4','Karine Lago',12,'Entender como nasce um agente no Copilot Studio.',['O que é um agente','Como ele é montado no Copilot Studio','Que tipo de tarefa ele pode assumir'],'Descreva em três linhas um agente útil para o seu setor. O Copilot Studio pode ter custo à parte: fale com a liderança antes de contratar.']]}
+];
+
+{
+const app=document.getElementById('app'),id=location.hash.slice(1),le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const marca=n=>n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const B=OFFICE.find(b=>id.startsWith(b.pre+'-')),k=B?+id.slice(3)-1:0,A=B&&B.a[k],P=le('muda-pessoa-v1');
+if(!A||parent===window)location.replace('./'+(A?'#'+id:''));
+else{
+const [nivel,nome,vid,canal,min,resumo,ver,pra]=A,total=B.a.length;
+const st=((le('muda-oficina-v1')||{})[P?marca(P.nome):'']||{})[id]||{p:0};let fim=st.fim||'',p=st.p||0;
+const avisa=x=>{p=Math.max(p,x);parent.postMessage({muda:id,p,fim},'*')},env=o=>parent.postMessage({muda:id,...o},'*'),tempo=min>=60?Math.floor(min/60)+'h'+String(min%60).padStart(2,'0'):min+' min';
+const capa=()=>{app.innerHTML=`<div class="ini"><div><img class="l" src="img/logo.png" alt="Oficina Muda"><h1>Olá, seja <span style="white-space:nowrap">bem-vindo</span> à aula “${nome}”</h1><p><b>Pacote Office, ${B.n}. Aula ${k+1} de ${total}, nível ${nivel.toLowerCase()}.</b> ${resumo}</p>
+<p style="margin-bottom:0"><b>O que tem nesta aula:</b></p><ul class="reg">${ver.map(x=>`<li>${x}.</li>`).join('')}<li><b>Duração do vídeo: ${tempo}</b>, com ${canal}.</li></ul>
+<form>${P?`<p>Participante: <b>${esc(P.nome)}</b></p>`:''}<button class="b">${fim?'Rever a aula':p?'Continuar a aula':'Começar a aula'}</button></form>
+<p class="nota">As aulas de ${B.n} estão abertas: faça na ordem que preferir. O certificado de ${B.n} sai quando as ${total} estiverem concluídas.</p></div><div class="f" role="img" aria-label="Foto da Oficina Muda" style="background-image:url(img/${B.ft}.webp)${B.ft==='tecidos'?';background-position:86% 30%':''}"></div></div>`;scrollTo(0,0)};
+const aula=()=>{const prox=B.a[k+1];app.innerHTML=`<div class="aula"><p class="sel">${B.n}, aula ${k+1} de ${total}, nível ${nivel.toLowerCase()}</p><h1>${nome}</h1>
+<div class="vid"><button class="play" data-play aria-label="Assistir ao vídeo: ${nome}" style="background-image:url(https://i.ytimg.com/vi/${vid}/hqdefault.jpg)"><svg viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#cb4f36"/><path d="M27 14v20l18-10Z" fill="#fff"/></svg></button></div>
+<p class="nota">Vídeo do canal ${canal}, no YouTube. Se não abrir aqui, <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${vid}">assista no YouTube</a>.</p>
+<section class="pra"><h2>Agora pratique</h2><p>${pra}</p></section><div id="fe"></div></div>`;fecho(prox);scrollTo(0,0)};
+const fecho=prox=>{const e=document.getElementById('fe');e.innerHTML=fim?`<section class="fei" role="status"><h2>Aula concluída</h2><p>Ela já conta para o seu certificado de ${B.n}. Na página inicial, você vê quantas faltam.</p></section><div class="acs">${prox?`<button class="b" data-prox>Próxima aula: ${prox[1]}</button>`:''}<button class="b s" data-casa>Página inicial</button></div>`:`<p>Assistiu ao vídeo até o fim e praticou? Toque em Concluir aula.</p><div class="acs"><button class="b" data-fim>Concluir aula</button><button class="b s" data-casa>Página inicial</button></div>`};
+app.addEventListener('submit',e=>{e.preventDefault();if(!fim)avisa(.3);aula()});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('play'in d){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&rel=0&hl=pt-BR&cc_lang_pref=pt';f.title='Vídeo da aula: '+nome;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);if(!fim)avisa(.6)}
+ else if('fim'in d){fim=new Date().toLocaleDateString('pt-BR');avisa(1);fecho(B.a[k+1]);document.getElementById('fe').scrollIntoView({block:'center',behavior:'smooth'})}
+ else if('casa'in d)env({sair:1});else if('prox'in d)env({abrir:B.pre+'-'+(k+2)})});
+capa();
+}}
+</script>
+</body>
+</html>
