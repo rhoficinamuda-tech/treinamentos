@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="jogo.css?v=202701011411">
+<link rel="stylesheet" href="jogo.css?v=202701011424">
 <style>
 .pg{max-width:1040px;margin:0 auto;padding:24px max(16px,3vw) 56px}.pg h1{font-size:clamp(40px,6vw,66px);color:var(--mar);margin:0 0 12px}.pg h2{font-size:clamp(32px,4.4vw,46px);color:var(--mar);margin:0 0 10px}.pg>p{max-width:62ch}
 .ac{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
@@ -73,7 +73,7 @@ const gente=(q,m='bom',falando=false)=>{const o=typeof q==='string'?ELENCO[q]:q,
  <circle cx="95" cy="136" r="14" fill="${p}"/><circle cx="225" cy="136" r="14" fill="${p}"/>${o.bri?'<circle cx="93" cy="156" r="6" fill="#f1b241"/><circle cx="227" cy="156" r="6" fill="#f1b241"/>':''}
  <path d="M96 120C96 58 224 58 224 120C224 176 198 212 160 212S96 176 96 120Z" fill="${p}"/>${o.ba?`<path d="M97 136C99 186 124 214 160 214S221 186 223 136Q216 158 196 158Q160 150 124 158Q104 158 97 136Z" fill="${h}"/><path d="M134 166q26 -8 52 0q-4 28 -26 28t-26 -28Z" fill="${p}"/>`:''}
  <ellipse cx="116" cy="156" rx="12" ry="7" fill="#cb4f36" opacity=".22"/><ellipse cx="204" cy="156" rx="12" ry="7" fill="#cb4f36" opacity=".22"/>${frente}
- ${so.map(d=>`<path d="${d}" stroke="${c==='careca'||c==='lenco'?'#8b8580':'#2b2422'}" stroke-width="6" stroke-linecap="round" fill="none"/>`).join('')}${olho(133)}${olho(187)}<path d="M160 132q-9 18 2 20" stroke="#000" stroke-opacity=".28" stroke-width="5" fill="none" stroke-linecap="round"/>${boca}
+ ${so.map(d=>`<path d="${d}" stroke="${c==='careca'||c==='lenco'?'#8b8580':'#2b2422'}" stroke-width="${o.fe?4.5:6}" stroke-linecap="round" fill="none"/>`).join('')}${o.fe?'<path d="M122 124l-9 -7M126 119l-6 -8M198 124l9 -7M194 119l6 -8" stroke="#2b2422" stroke-width="3.6" stroke-linecap="round"/>':''}${olho(133)}${olho(187)}<path d="M160 132q-9 18 2 20" stroke="#000" stroke-opacity=".28" stroke-width="5" fill="none" stroke-linecap="round"/>${o.fe&&!falando&&m!=="surpreso"?`<path d="${m==="bom"?"M134 167q13 -6 26 -1q13 -5 26 1":m==="neutro"?"M141 175q10 -5 19 -1q9 -4 19 1":"M141 178q19 -14 38 0"}" stroke="#a8392b" stroke-width="5" fill="none" stroke-linecap="round"/>`:""}${boca}
  ${o.bi?`<path d="M130 168q14 -16 30 -6q16 -10 30 6q-16 4 -30 -1q-14 5 -30 1Z" fill="${h}"/>`:''}${o.oc?`<g fill="#fff" fill-opacity=".18" stroke="#713127" stroke-width="5"><circle cx="133" cy="129" r="21"/><circle cx="187" cy="129" r="21"/><path d="M154 126q6 -5 12 0"/></g>`:''}</g>`};
 
 /* Histórias dos valores. eu = quem está jogando. Opção: [tipo, fala, quem reage, humor, reação, explicação]; tipo b = bom, m = quase, r = ruim */
