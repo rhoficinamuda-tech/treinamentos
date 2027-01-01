@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Valores em cena, Oficina Muda</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="jogo.css?v=202701011306">
+<style>
+.pg{max-width:1040px;margin:0 auto;padding:24px max(16px,3vw) 56px}.pg h1{font-size:clamp(40px,6vw,66px);color:var(--mar);margin:0 0 12px}.pg h2{font-size:clamp(32px,4.4vw,46px);color:var(--mar);margin:0 0 10px}.pg>p{max-width:62ch}
+.ac{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+/* cena */
+.cena{position:relative;border-radius:22px;overflow:hidden;background:#f4ece5}main .cena>svg{display:block;width:100%!important;height:auto;min-width:0!important}.pg.hi{max-width:max(600px,min(1040px,100vh))}
+.pessoa{transition:opacity .35s,transform .35s;transform-box:fill-box;transform-origin:50% 100%}.pessoa.fora{filter:saturate(.6) brightness(1.1);transform:scale(.93)}.pessoa{transition:filter .35s,transform .35s}
+.caixa{position:relative;margin:-28px auto 0;width:calc(100% - 28px);background:#fff;border:4px solid var(--c,var(--mar));border-radius:20px;padding:16px 22px 18px;min-height:128px}
+.caixa::before{content:"";position:absolute;top:-22px;left:var(--x,50%);width:30px;height:30px;margin-left:-15px;background:#fff;border:4px solid var(--c,var(--mar));border-right:0;border-bottom:0;transform:rotate(45deg);border-radius:6px 0 0 0;transition:left .3s}.caixa.sem::before{display:none}
+.caixa b.q{position:relative;display:inline-block;color:#fff;background:var(--c,var(--mar));border-radius:8px;padding:2px 12px;font-size:15px;margin-bottom:8px}.caixa p{margin:0;font-size:clamp(18px,2.2vw,22px);line-height:1.45}.caixa .entra{animation:sobe .35s both}
+.ops{display:grid;gap:10px;margin-top:16px}.ops button{text-align:left;font-size:18px;line-height:1.4;padding:15px 20px;border:3px solid var(--car);border-radius:16px;background:#fff;color:var(--ink)}.ops button[disabled]{opacity:.45}
+@media(hover:hover){.ops button:not([disabled]):hover{border-color:var(--mar);background:#fdf6ec}}
+.ret{border-radius:16px;padding:16px 20px;margin-top:14px;animation:sobe .35s both}.ret h3{font:700 19px/1.3 Inter,sans-serif;margin:0 0 4px}.ret p{margin:0}.ret.rb{background:#e6eae2}.ret.rm{background:#fdf0d6}.ret.rr{background:#fbe6e0}
+/* painel de retalhos */
+.pn{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:22px 0}.pn button{grid-column:span 2;position:relative;border:0;border-radius:18px;min-height:176px;padding:22px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#f4f5ef;color:var(--mar);box-shadow:inset 0 0 0 3px var(--car)}.pn button:nth-child(4),.pn button:nth-child(5){grid-column:span 3}
+.pn button::after{content:"";position:absolute;inset:9px;border:3px dashed currentColor;opacity:.4;border-radius:11px;pointer-events:none}.pn button.ok{background:var(--k);color:var(--t);box-shadow:none}.pn h3{font-size:clamp(24px,3vw,32px);margin:0}.pn span{font-weight:700;font-size:15px}
+@media(max-width:640px){.pn button,.pn button:nth-child(4),.pn button:nth-child(5){grid-column:span 6;min-height:112px}.caixa{margin-top:-14px;width:100%}}
+/* montar o personagem */
+.mt{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center;margin-top:18px}.mt .v{background:#e6eae2;border-radius:22px;overflow:hidden}.mt .v svg{display:block;width:100%}.mt fieldset{border:0;padding:0;margin:0 0 16px}.mt legend{font-weight:700;margin-bottom:8px}
+.bo{display:flex;flex-wrap:wrap;gap:10px}.bo button{width:50px;height:50px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--car);background:var(--k)}.bo button[aria-pressed=true]{box-shadow:0 0 0 4px var(--mar)}.bo button.tx{width:auto;border-radius:14px;padding:0 16px;background:#fff;font-weight:600;color:var(--mar)}
+@media(max-width:640px){.mt{grid-template-columns:1fr}.mt .v{max-width:220px}}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:18px 0}.tres div{background:#f4f5ef;border-radius:16px;padding:18px 20px}.tres h3{font-size:25px;color:var(--mar);margin:0 0 6px}.tres p{margin:0}
+.fx{background:var(--k);color:var(--t);border-radius:22px;padding:26px 28px;position:relative}.fx::after{content:"";position:absolute;inset:10px;border:3px dashed currentColor;opacity:.4;border-radius:14px;pointer-events:none}.fx h1,.fx h2{color:inherit}.fx p{margin:0;font-size:19px}
+.cred{font-size:13px;opacity:.75;margin-top:28px!important}.sel{color:var(--mar);font-weight:700;margin:0 0 6px}
+.resp{animation:resp 4s ease-in-out infinite}.pisca{animation:pisca 4.6s infinite;transform-box:fill-box;transform-origin:50% 50%}.fala{animation:fala .36s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 20%}
+@keyframes resp{50%{transform:translateY(-4px)}}@keyframes pisca{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}@keyframes fala{from{transform:scaleY(.45)}to{transform:scaleY(1)}}@keyframes sobe{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* Personagens desenhados em código. gente(quem, humor) devolve um desenho de 320 por 420 */
+const PELE=['#f3cfae','#dba67d','#b97f56','#8d5636','#5f3925'],CAB=['#231a17','#4a2c1d','#8a4b25','#c98b3c','#a8a29c'],ROUPA=['#cb4f36','#5f7254','#f1b241','#713127','#acb586','#b99678'];
+const ELENCO={
+ celia:{n:'Dona Célia',f:'costureira',p:'#8d5636',h:'#a8a29c',c:'lenco',r:'#5f7254',x:'#f1b241',oc:1,av:'#f4ece5',bri:1},
+ rafa:{n:'Rafa',f:'vendedor',p:'#dba67d',h:'#4a2c1d',c:'cachos',r:'#cb4f36'},
+ bia:{n:'Bia',f:'estoquista',p:'#5f3925',h:'#231a17',c:'trancas',r:'#f1b241',bri:1},
+ marcos:{n:'Marcos',f:'gestor',p:'#b97f56',h:'#231a17',c:'curto',r:'#713127',ba:1,gola:1},
+ tiao:{n:'Seu Tião',f:'motorista',p:'#b97f56',h:'#a8a29c',c:'careca',r:'#acb586',bi:1,gola:1},
+ yumi:{n:'Yumi',f:'administrativo',p:'#f3cfae',h:'#231a17',c:'liso',r:'#b99678',gola:1},
+ jo:{n:'Jô',f:'aprendiz do ateliê',p:'#8d5636',h:'#231a17',c:'black',r:'#cb4f36',av:'#acb586',bri:1},
+ lia:{n:'Lia',f:'cliente',p:'#dba67d',h:'#8a4b25',c:'coque',r:'#5f7254',bri:1}
+};
+const gente=(q,m='bom',falando=false)=>{const o=typeof q==='string'?ELENCO[q]:q,{p,h,c,r}=o,esc=`fill="#000" opacity=".12"`;
+ const tras={lenco:'',cachos:[[96,90],[92,128],[224,90],[228,128],[110,60],[210,60]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="30" fill="${h}"/>`).join(''),
+  trancas:`<path d="M92 110C70 190 78 260 70 320M108 150C92 220 100 280 94 336M228 110C250 190 242 260 250 320M212 150C228 220 220 280 226 336" stroke="${h}" stroke-width="19" stroke-linecap="round" stroke-dasharray="17 5" fill="none"/>`,
+  liso:`<path d="M84 130C80 40 240 40 236 130L242 238Q160 262 78 238Z" fill="${h}"/>`,black:`<circle cx="160" cy="108" r="102" fill="${h}"/>`,coque:`<circle cx="160" cy="38" r="34" fill="${h}"/>`,longo:`<path d="M86 120C84 30 236 30 234 120C252 190 244 250 262 300Q160 330 58 300C76 250 68 190 86 120Z" fill="${h}"/>`}[c]||'';
+ const frente={lenco:`<path d="M95 122C90 40 230 40 225 122Q160 74 95 122Z" fill="${o.x||'#f1b241'}"/><path d="M214 66q44 -26 50 6q-20 30 -50 12ZM216 80q46 6 34 40q-30 4 -38 -28Z" fill="${o.x||'#f1b241'}"/><path d="M112 92l10 -8M140 76l11 -3M172 73l11 3M198 84l9 8" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>`,
+  cachos:[[112,82],[136,64],[162,58],[188,64],[210,82],[124,96],[150,80],[178,80],[200,98]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="21" fill="${h}"/>`).join(''),
+  trancas:`<path d="M96 126C90 34 230 34 224 126Q206 78 160 72Q114 78 96 126Z" fill="${h}"/><path d="M160 50V74M134 54l-6 26M186 54l6 26" stroke="#fff" stroke-opacity=".22" stroke-width="4"/>`,
+  curto:`<path d="M96 120C88 36 232 36 224 120Q218 90 196 82Q150 92 120 82Q102 92 96 120Z" fill="${h}"/>`,
+  careca:`<path d="M97 140q-10 -30 4 -50q8 20 6 50ZM223 140q10 -30 -4 -50q-8 20 -6 50Z" fill="${h}"/>`,
+  liso:`<path d="M95 132C88 36 232 36 225 132Q216 96 200 92Q160 100 122 90Q102 98 95 132Z" fill="${h}"/>`,
+  black:`<path d="M97 122Q104 74 160 70Q216 74 223 122Q212 92 160 88Q108 92 97 122Z" fill="${h}"/>`,
+  coque:`<path d="M96 126C90 40 230 40 224 126Q200 82 168 72Q126 82 96 126Z" fill="${h}"/>`,
+  longo:`<path d="M95 132C90 38 230 38 225 132Q206 92 186 74Q140 104 95 132Z" fill="${h}"/>`}[c]||'';
+ const so={bom:['M118 106q14 -9 28 -2','M174 104q14 -7 28 2'],neutro:['M118 106h28','M174 106h28'],triste:['M118 112q14 -8 28 -12','M174 100q14 4 28 12'],bravo:['M118 98q16 4 28 12','M174 110q12 -8 28 -12'],surpreso:['M118 98q14 -12 28 -4','M174 94q14 -8 28 4']}[m];
+ const boca=falando?`<g class="fala"><path d="M138 170q22 -8 44 0q-4 26 -22 26t-22 -26Z" fill="#6d231c"/><path d="M143 171q17 -5 34 0v5h-34Z" fill="#fff"/></g>`:{bom:`<path d="M136 168q24 30 48 0Z" fill="#6d231c"/><path d="M141 169h38q-3 7 -6 8h-26Z" fill="#fff"/>`,neutro:'<path d="M142 176h36" stroke="#6d231c" stroke-width="6" stroke-linecap="round"/>',triste:'<path d="M140 184q20 -18 40 0" stroke="#6d231c" stroke-width="6" stroke-linecap="round" fill="none"/>',bravo:'<path d="M140 180q20 -12 40 0" stroke="#6d231c" stroke-width="7" stroke-linecap="round" fill="none"/>',surpreso:'<ellipse cx="160" cy="178" rx="12" ry="15" fill="#6d231c"/>'}[m];
+ const olho=x=>`<g class="pisca"><ellipse cx="${x}" cy="128" rx="11.5" ry="${m==='surpreso'?12.5:9}" fill="#fff"/><circle cx="${x}" cy="129" r="7.8" fill="#2b2422"/><circle cx="${x+2.5}" cy="126" r="2.3" fill="#fff"/></g>`;
+ return`<g class="resp">${tras}<path d="M30 420C28 300 62 252 122 236H198C258 252 292 300 290 420Z" fill="${r}"/><path d="M72 420q-2 -60 12 -98M248 420q2 -60 -12 -98" stroke="#000" stroke-opacity=".16" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="M132 190h56v44q-28 38 -56 0Z" fill="${p}"/><path d="M132 206q28 26 56 0v14q-28 22 -56 0Z" ${esc}/>${o.gola?`<path d="M122 234l38 34l-26 20l-30 -46ZM198 234l-38 34l26 20l30 -46Z" fill="#fff" opacity=".88"/>`:`<path d="M124 236q36 46 72 0" stroke="#fff" stroke-opacity=".5" stroke-width="7" fill="none"/>`}
+ ${o.av?`<path d="M104 420V318h112v102ZM112 320L120 238M208 320L200 238" fill="${o.av}" stroke="${o.av}" stroke-width="12"/><path d="M128 358h64v34h-64Z" fill="none" stroke="#713127" stroke-opacity=".5" stroke-width="4" stroke-dasharray="9 6"/>`:''}
+ <circle cx="95" cy="136" r="14" fill="${p}"/><circle cx="225" cy="136" r="14" fill="${p}"/>${o.bri?'<circle cx="93" cy="156" r="6" fill="#f1b241"/><circle cx="227" cy="156" r="6" fill="#f1b241"/>':''}
+ <path d="M96 120C96 58 224 58 224 120C224 176 198 212 160 212S96 176 96 120Z" fill="${p}"/>${o.ba?`<path d="M97 136C99 186 124 214 160 214S221 186 223 136Q216 158 196 158Q160 150 124 158Q104 158 97 136Z" fill="${h}"/><path d="M134 166q26 -8 52 0q-4 28 -26 28t-26 -28Z" fill="${p}"/>`:''}
+ <ellipse cx="116" cy="156" rx="12" ry="7" fill="#cb4f36" opacity=".22"/><ellipse cx="204" cy="156" rx="12" ry="7" fill="#cb4f36" opacity=".22"/>${frente}
+ ${so.map(d=>`<path d="${d}" stroke="${c==='careca'||c==='lenco'?'#8b8580':'#2b2422'}" stroke-width="6" stroke-linecap="round" fill="none"/>`).join('')}${olho(133)}${olho(187)}<path d="M160 132q-9 18 2 20" stroke="#000" stroke-opacity=".28" stroke-width="5" fill="none" stroke-linecap="round"/>${boca}
+ ${o.bi?`<path d="M130 168q14 -16 30 -6q16 -10 30 6q-16 4 -30 -1q-14 5 -30 1Z" fill="${h}"/>`:''}${o.oc?`<g fill="#fff" fill-opacity=".18" stroke="#713127" stroke-width="5"><circle cx="133" cy="129" r="21"/><circle cx="187" cy="129" r="21"/><path d="M154 126q6 -5 12 0"/></g>`:''}</g>`};
+
+/* Histórias dos valores. eu = quem está jogando. Opção: [tipo, fala, quem reage, humor, reação, explicação]; tipo b = bom, m = quase, r = ruim */
+const VAL=[
+{id:'t',n:'Transparência com afeto',cor:'#cb4f36',tx:'#fff',sig:'Falar a verdade, olho no olho, com cuidado por quem ouve.',cenas:[
+ {lug:'atelie',t:'A manga trocada',elenco:['celia','bia'],ctx:'Fim da tarde no ateliê. Você acabou de entregar doze jaquetas e percebe que costurou uma manga do lado errado. Ninguém viu.',
+  f:[['bia','bom','Que lote bonito! As doze já podem ir para a loja?'],['celia','bom','Trabalho caprichado. Pode fechar a caixa, Bia?'],['eu','neutro','(Só eu sei da manga. O que eu digo?)']],
+  o:[['b','Onze podem ir. Em uma eu errei a manga. Já separei e arrumo amanhã cedo.','celia','bom','Obrigada por avisar. Amanhã eu te mostro um jeito de marcar o lado para não trocar.','Você contou o erro, assumiu e já trouxe a solução. A conversa durou dez segundos e ninguém perdeu a confiança.'],
+   ['m','Onze. Mas a linha que veio está ruim, a culpa não foi minha.','celia','neutro','A linha é a mesma de sempre... O que aconteceu de verdade?','Você avisou, e isso é bom. Mas a desculpa tirou a força da verdade. Assumir é mais simples do que explicar.'],
+   ['r','Podem, sim. Está tudo certo.','bia','triste','A cliente voltou com a jaqueta. Ficou chateada, e a gente não sabia de nada.','O silêncio resolveu cinco minutos e criou um problema maior, para outra pessoa.']]},
+ {lug:'loja',t:'A conversa no estoque',elenco:['rafa'],ctx:'No dia seguinte, você está na loja. O Rafa se aproxima e fala baixinho.',
+  f:[['rafa','bravo','A Bia demora demais para repor. Todo mundo aqui comenta.'],['rafa','neutro','Você também acha, não acha?'],['eu','neutro','(Ele espera que eu concorde.)']],
+  o:[['b','Você já falou isso com ela? Se quiser, vou junto. Pode ter um motivo que a gente não sabe.','rafa','surpreso','Não falei... É, pode ser. Vamos lá depois do almoço.','Conversar com a pessoa, e não sobre a pessoa. Você acolheu a queixa e levou para o lugar certo.'],
+   ['m','Vou contar para o Marcos agora mesmo.','rafa','triste','Calma, eu só estava desabafando...','Chamar o gestor faz sentido quando a conversa direta não resolve, ou quando o assunto é sério. Aqui, dava para tentar antes.'],
+   ['r','Nossa, demais! Ontem foi a mesma coisa.','bia','triste','Eu ouvi. Estou sozinha no estoque desde segunda. Por que ninguém me perguntou?','Fofoca alivia quem fala e machuca quem não está na conversa. E o problema continua lá.']]}],
+ dia:[['Na loja','“Não tenho no seu tamanho. Posso mostrar uma parecida?”'],['No ateliê e no CD','“Contei errado. Vou refazer e já te digo.”'],['No escritório','“Não vou conseguir hoje. Entrego amanhã às 10h.”']],
+ pac:['Avisar no mesmo dia quando eu errar','Falar com a pessoa antes de falar dela','Dizer “não sei” e buscar a resposta']},
+{id:'e',n:'Equilíbrio para o futuro',cor:'#5f7254',tx:'#fff',sig:'Cuidar das pessoas, do planeta e dos recursos ao mesmo tempo.',cenas:[
+ {lug:'atelie',t:'O saco de retalhos',elenco:['tiao','celia'],ctx:'O corte terminou. Sobrou um saco cheio de pedaços de jeans de vários tamanhos.',
+  f:[['tiao','bom','Vou passar na caçamba agora. Levo esse saco também?'],['celia','neutro','Estou terminando aqui, não consigo olhar.'],['eu','neutro','(O saco está cheio. O que fazer?)']],
+  o:[['b','Espera um minuto, Seu Tião. Vou separar os pedaços maiores para a Célia ver. O resto a gente põe na coleta certa.','celia','bom','Olha só! Com estes dá para fazer bolsos. Boa!','Você olhou para o retalho antes de olhar para o lixo. É assim que o resíduo ganha um novo destino.'],
+   ['m','Deixa aí no canto. Um dia serve.','tiao','neutro','Já tem três sacos nesse canto. Está difícil passar.','Guardar sem separar só muda o problema de lugar, e ainda atrapalha a passagem. Cuidar também é dar destino.'],
+   ['r','Pode levar. É só retalho.','celia','triste','Foi tudo? Eu ia precisar daquele jeans escuro...','Para quem trabalha com upcycling, quase nada é “só retalho”. Um minuto de atenção teria salvado o material.']]},
+ {lug:'cd',t:'Uma caixa, uma viagem',elenco:['yumi','tiao'],ctx:'Quatro da tarde no CD. A Yumi chega com pressa.',
+  f:[['yumi','surpreso','Ficou uma caixa para trás! O Seu Tião precisa voltar na loja hoje.'],['tiao','triste','São quase duas horas de trânsito. E hoje eu já fiz três rotas.'],['eu','neutro','(A caixa é importante. As pessoas também.)']],
+  o:[['b','Vamos perguntar à loja se pode ir na primeira rota de amanhã. Se não puder esperar, a gente vê a melhor saída juntos.','yumi','bom','A loja disse que amanhã às 9h está ótimo!','Uma pergunta poupou combustível, tempo e cansaço. Equilíbrio é olhar os três lados: pessoas, planeta e recursos.'],
+   ['m','Não manda. Gasta combustível à toa.','yumi','triste','Mas a loja está esperando. Eu aviso o quê?','Economizar é bom, mas a loja ficou sem resposta. Equilíbrio não é só dizer não: é achar outro caminho.'],
+   ['r','Manda. O carro é da empresa mesmo.','tiao','triste','Cheguei às oito da noite. E a caixa só foi aberta hoje de manhã.','O que é da empresa também é nosso. Gastamos combustível e o descanso de uma pessoa sem precisar.']]}],
+ dia:[['Na loja','Oferecer a sacola só para quem precisa dela.'],['No ateliê e no CD','Separar o retalho por tamanho na hora do corte.'],['No escritório','Combinar prazos que respeitem o horário de descanso do colega.']],
+ pac:['Olhar duas vezes antes de descartar','Perguntar “dá para juntar com outra entrega?”','Apagar, fechar e guardar antes de sair']},
+{id:'d',n:'Diversidade do coletivo',cor:'#f1b241',tx:'#2b2422',sig:'Histórias e jeitos diferentes nos fazem mais fortes.',cenas:[
+ {lug:'cd',t:'O aplicativo novo',elenco:['tiao','rafa'],ctx:'O controle de entregas passou a ser no celular. O Seu Tião olha para a tela, sem jeito.',
+  f:[['tiao','triste','Onde é que eu aperto mesmo?'],['rafa','bom','Xi, Seu Tião! Isso aí não é para a sua idade, não!'],['eu','neutro','(O Seu Tião abaixou a cabeça.)']],
+  o:[['b','Rafa, essa brincadeira não é legal. Seu Tião, vamos ver juntos? E depois o senhor me ensina a arrumar a carga?','tiao','bom','Combinado! Carga eu arrumo de olho fechado.','Você parou a piada sem humilhar ninguém e mostrou que todo mundo ensina e aprende.'],
+   ['m','Deixa que eu faço para o senhor.','tiao','neutro','Obrigado... Mas amanhã eu vou precisar de novo.','A intenção foi boa, mas ele continuou sem saber. E a piada passou como se fosse normal.'],
+   ['r','(Você ri junto.)','tiao','triste','Deixa. Eu anoto no papel, como sempre fiz.','Rir junto também é participar. Piada sobre idade, corpo, cor, origem ou fé afasta as pessoas.']]},
+ {lug:'sala',t:'A ideia que ninguém ouviu',elenco:['marcos','jo'],ctx:'Reunião rápida da equipe. A Jô chegou há duas semanas e quase não fala.',
+  f:[['marcos','neutro','Precisamos de ideias para a coleção de bolsas.'],['jo','neutro','Eu pensei que a gente podia usar os cós das...'],['marcos','bom','Gente, e se fizermos um sorteio?'],['eu','neutro','(A Jô parou no meio da frase.)']],
+  o:[['b','Marcos, a Jô estava falando. Jô, conta a sua ideia?','jo','bom','Usar os cós das calças como alça! É forte e já vem pronto.','Você abriu espaço para quem fala menos. A ideia apareceu, e a Jô vai falar de novo na próxima.'],
+   ['m','Acho que dava para usar os cós das calças como alça.','marcos','bom','Ótima ideia a sua!','A ideia foi ouvida, mas perdeu a dona. Dar o crédito é parte do respeito.'],
+   ['r','(Você fica em silêncio. Não é da sua conta.)','jo','triste','Melhor eu não falar mais nas reuniões.','O silêncio de todos ensina a pessoa a se calar. A equipe perde uma ideia e, aos poucos, perde alguém.']]}],
+ dia:[['Na loja','Receber cada cliente com a mesma atenção, sem julgar pela roupa.'],['No ateliê e no CD','Perguntar ao colega mais antigo por que se faz daquele jeito.'],['No escritório','Chamar para a conversa quem ainda não falou.']],
+ pac:['Chamar cada pessoa pelo nome que ela usa','Interromper a piada, sem humilhar quem fez','Perguntar a opinião de quem fala pouco']},
+{id:'c',n:'Coragem em movimento',cor:'#713127',tx:'#fff',sig:'Olhar para a frente, tentar e mudar o que precisa mudar.',cenas:[
+ {lug:'loja',t:'Vitrine no horário de pico',elenco:['marcos','rafa'],ctx:'O Marcos, gestor da loja, reúne a equipe antes de abrir.',
+  f:[['marcos','bom','A partir desta semana, a troca da vitrine é na sexta, às 18 horas.'],['rafa','surpreso','(Sexta às 18 horas?!)'],['eu','neutro','(É quando a loja mais enche. Ninguém disse nada.)']],
+  o:[['b','Marcos, posso trazer um ponto? Sexta às 18h é o nosso pico. E se a gente testar na quinta de manhã por duas semanas?','marcos','bom','Não tinha pensado nisso. Vamos testar na quinta.','Você discordou com respeito, explicou o motivo e trouxe um teste pequeno. Isso é coragem com cuidado.'],
+   ['m','Isso não vai dar certo.','marcos','neutro','Certo... E o que você sugere?','Falar já foi um passo. Mas, sem motivo e sem sugestão, parece só resistência.'],
+   ['r','(Você não diz nada e reclama no intervalo.)','rafa','triste','Sexta foi um caos. Cliente desistiu na fila. E todo mundo sabia que ia dar errado.','Reclamar depois não muda a decisão. Quem decide precisa da informação que você tem.']]},
+ {lug:'cd',t:'As caixas do corredor',elenco:['bia','yumi'],ctx:'Há semanas, as caixas ficam na passagem do estoque. Todo mundo desvia.',
+  f:[['yumi','neutro','Cuidado aí. Quase tropecei de novo.'],['bia','neutro','Sempre foi assim. Já nem vejo mais.'],['eu','neutro','(Todo mundo conhece o problema. Ninguém fala.)']],
+  o:[['b','Vamos tirar da passagem agora. E eu falo com o gestor hoje: aquele canto vazio resolve, se a gente marcar no chão.','bia','bom','Eu ajudo! Tenho fita amarela no armário.','Você cuidou do risco na hora e levou o problema com uma saída pronta. Mudança começa com alguém que se mexe.'],
+   ['m','Vou mandar no grupo: “quem deixou essas caixas aí?”','bia','bravo','Fui eu, porque não tem outro lugar. Precisava expor?','O assunto apareceu, mas virou caça ao culpado. Procure a causa antes de procurar a pessoa.'],
+   ['r','Pois é. É só desviar.','yumi','triste','Hoje alguém caiu. Por sorte, foi só um susto.','O que incomoda todo dia vira paisagem, até machucar alguém. Situação de risco se avisa na hora.']]}],
+ dia:[['Na loja','“Os clientes perguntam muito o preço. Posso testar uma placa aqui?”'],['No ateliê e no CD','“Parei a máquina porque ouvi um barulho diferente.”'],['No escritório','“Eu errei no relatório. Já corrigi e avisei quem recebeu.”']],
+ pac:['Trazer o problema junto com uma sugestão','Testar uma melhoria pequena neste mês','Avisar na hora quando vir um risco']},
+{id:'u',n:'Educar para transformar',cor:'#b99678',tx:'#2b2422',sig:'Conhecimento compartilhado vale mais. Quem divide, multiplica.',cenas:[
+ {lug:'atelie',t:'A terceira tentativa',elenco:['jo','celia'],ctx:'A Jô está na máquina de costura. O tecido enrugou pela terceira vez.',
+  f:[['jo','triste','De novo! Acho que não levo jeito para isso.'],['celia','neutro','Agora não posso parar. Alguém ajuda a menina?'],['eu','neutro','(Eu sei fazer. Como ajudo?)']],
+  o:[['b','Eu também errei muito no começo. Olha uma vez, devagar. Depois você faz e eu fico do lado.','jo','bom','Ah, é o pé que eu estava apertando demais! Saiu!','Você mostrou, deixou fazer e ficou por perto. Agora são duas pessoas que sabem.'],
+   ['m','Deixa que eu faço para você.','jo','neutro','Ficou lindo... mas eu ainda não sei fazer.','Resolveu a peça, mas não resolveu a dúvida. Ensinar demora um pouco hoje e poupa todos os outros dias.'],
+   ['r','Está tudo no passo a passo da parede. É só ler.','jo','triste','Eu li. Não entendi. E agora tenho vergonha de perguntar.','Cada pessoa aprende de um jeito. Quem tem vergonha de perguntar erra em silêncio.']]},
+ {lug:'loja',t:'A pergunta da cliente',elenco:['lia','rafa'],ctx:'Uma cliente segura uma jaqueta da linha upcycling e vira a etiqueta.',
+  f:[['lia','neutro','Gostei. Mas por que este preço, se é feita de peça usada?'],['rafa','surpreso','(Ele olha para você, sem saber o que dizer.)'],['eu','neutro','(Boa pergunta. Como respondo?)']],
+  o:[['b','Este jeans ia ser descartado. O ateliê desmontou, escolheu as partes boas e reconstruiu. A tag conta a origem. Quer ver?','lia','bom','Que história bonita! Então não existe outra igual?','Você transformou uma dúvida em conhecimento. A cliente leva a peça e também a história.'],
+   ['m','É porque é sustentável.','lia','neutro','Hum. Mas sustentável como?','É verdade, mas a palavra sozinha não explica. Conte o que foi feito, passo a passo.'],
+   ['r','É o preço da loja.','lia','triste','Entendi. Obrigada, vou pensar.','A pergunta era uma porta aberta. Sem a história, sobra só a etiqueta.']]}],
+ dia:[['Na loja','Contar de onde veio o tecido enquanto o cliente prova.'],['No ateliê e no CD','Mostrar ao colega o seu jeito de dobrar mais rápido.'],['No escritório','Escrever um passo a passo para quem vai cobrir as suas férias.']],
+ pac:['Ensinar uma coisa que eu sei nesta semana','Perguntar quando eu não entender','Contar a história da peça para alguém']}
+];
+
+if(parent===window)location.replace('./#ct-valores');
+else{
+const app=document.getElementById('app'),le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const marca=n=>n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-');
+const P=le('muda-pessoa-v1'),KEY='muda-valores-v1'+(P?'@'+marca(P.nome):''),E={av:{p:PELE[2],h:CAB[0],c:'curto',r:ROUPA[4]},ok:{},pac:{},ini:0,fim:'',...(le(KEY)||{})};
+const nome=P?P.nome.split(' ')[0]:'Você',guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}parent.postMessage({muda:'ct-valores',p:E.fim?1:E.ini?Math.max(.04,Object.keys(E.ok).length/11+Object.keys(E.pac).length/110):0,fim:E.fim},'*')};
+/* lugares */
+const chao=(c,y=430)=>`<rect y="${y}" width="1000" height="${560-y}" fill="${c}"/>`,rolo=(x,y,c)=>`<rect x="${x}" y="${y}" width="120" height="30" rx="15" fill="${c}"/><circle cx="${x+14}" cy="${y+15}" r="8" fill="#fff" opacity=".6"/>`;
+const LUG={
+ atelie:`<rect width="1000" height="560" fill="#f4ece5"/>${chao('#dfcfbf')}<rect x="40" y="50" width="290" height="200" fill="#e9dccf"/>${[0,1,2].map(j=>[0,1].map(k=>rolo(56+k*132,70+j*58,['#cb4f36','#5f7254','#f1b241','#713127','#acb586','#b99678'][j*2+k])).join('')).join('')}<path d="M420 0V70" stroke="#713127" stroke-width="5"/><path d="M370 112a50 46 0 0 1 100 0Z" fill="#f1b241"/><rect x="560" y="60" width="380" height="180" rx="10" fill="#cfe0da"/><path d="M750 60v180M560 150h380" stroke="#fff" stroke-width="9"/><g transform="translate(405 300)"><rect y="100" width="200" height="16" rx="6" fill="#713127"/><path d="M30 100V30h120v28h-90v42ZM150 30v60" fill="#fff" stroke="#713127" stroke-width="7"/><circle cx="160" cy="48" r="16" fill="#cb4f36"/></g>`,
+ loja:`<rect width="1000" height="560" fill="#fbf3ea"/>${chao('#e4d3c1')}<rect x="360" y="36" width="280" height="62" rx="12" fill="#713127"/><text x="500" y="80" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="38" fill="#f1b241" letter-spacing="1">NOSSA LOJA</text><path d="M60 130H330M670 130H940" stroke="#713127" stroke-width="9" stroke-linecap="round"/>${[['#cb4f36',80],['#5f7254',146],['#f1b241',212],['#713127',278],['#acb586',690],['#b99678',756],['#cb4f36',822],['#5f7254',888]].map(q=>`<path d="M${q[1]} 130v14l-28 18l12 26l10 -6v120h56v-120l10 6l12 -26l-28 -18v-14" transform="translate(-22 0)" fill="${q[0]}"/>`).join('')}<rect x="395" y="330" width="210" height="120" rx="10" fill="#b99678"/><rect x="385" y="316" width="230" height="22" rx="8" fill="#713127"/>`,
+ cd:`<rect width="1000" height="560" fill="#eef0e7"/>${chao('#cfd3c4')}<path d="M0 470h1000" stroke="#f1b241" stroke-width="12" stroke-dasharray="46 26"/>${[40,660].map(x=>`<path d="M${x} 50v380M${x+300} 50v380M${x} 170h300M${x} 300h300" stroke="#5f7254" stroke-width="11"/>${[0,1,2].map(k=>`<rect x="${x+16+k*92}" y="92" width="80" height="72" rx="5" fill="${['#c9a27c','#b99678','#c9a27c'][k]}"/><rect x="${x+16+k*92}" y="222" width="80" height="72" rx="5" fill="${['#b99678','#c9a27c','#b99678'][k]}"/><path d="M${x+50+k*92} 92v24M${x+50+k*92} 222v24" stroke="#fff" stroke-width="10" opacity=".6"/>`).join('')}`).join('')}<rect x="425" y="110" width="150" height="250" rx="8" fill="#dfe4d3"/><path d="M500 110v250" stroke="#acb586" stroke-width="6"/>`,
+ sala:`<rect width="1000" height="560" fill="#f6efe6"/>${chao('#dccbb9')}<rect x="330" y="50" width="340" height="190" rx="12" fill="#fff" stroke="#b99678" stroke-width="9"/><path d="M370 100h150M370 138h210M370 176h110" stroke="#cb4f36" stroke-width="10" stroke-linecap="round"/><circle cx="610" cy="180" r="28" fill="#f1b241"/><path d="M90 430V250M90 290q-60 -40 -50 -100q56 24 50 100q0 -70 60 -96q6 62 -60 96" stroke="#5f7254" stroke-width="7" fill="#acb586"/><path d="M56 380h70l-10 60h-50Z" fill="#cb4f36"/><rect x="790" y="90" width="150" height="130" rx="10" fill="#cfe0da"/>`};
+/* até 3 pessoas: você à esquerda, os outros depois */
+const posic=n=>n===1?[210,560]:[90,370,650];
+const desenho=(c,quem,hum,fal)=>{const g=['eu',...c.elenco],x=posic(c.elenco.length);return`<svg viewBox="0 0 1000 560" role="img" aria-label="${g.map(q=>q==='eu'?nome:ELENCO[q].n).join(', ')}">${LUG[c.lug]}${g.map((q,k)=>`<g transform="translate(${x[k]} 150)"><g class="pessoa ${quem&&quem!==q?'fora':''}">${gente(q==='eu'?E.av:q,q===quem?hum:hum==='bom'||!quem?'bom':'neutro',q===quem&&fal)}</g></g>`).join('')}</svg>`};
+const px=(c,q)=>q==='eu'?0:c.elenco.indexOf(q)+1,pos=(c,q)=>(posic(c.elenco.length)[px(c,q)]+160)/10;
+const diz=(c,q,txt)=>{const o=q==='eu'?{n:nome,f:'você',r:E.av.r}:ELENCO[q],pens=/^\(/.test(txt),cor=/f1b241|acb586|b99678/.test(o.r)?'#713127':o.r;return`<div class="caixa" style="--x:${pos(c,q)}%;--c:${cor}"><div class="entra"><b class="q">${esc(o.n)}, ${pens?'pensando':o.f}</b><p>${pens?'<i>'+esc(txt.slice(1,-1))+'</i>':esc(txt)}</p></div></div>`};
+const ver=h=>{app.innerHTML=h;scrollTo(0,0)};
+/* telas */
+const capa=()=>ver(`<div class="ini"><div><img class="l" src="img/logo.png" alt="Oficina Muda"><h1>Olá, seja <span style="white-space:nowrap">bem-vindo</span> ao treinamento “Valores em cena”</h1><p>Aqui você não lê sobre os valores da Muda. Você vive cada um deles, em dez histórias do dia a dia, e decide o que dizer.</p><ul class="reg"><li><b>Carga horária: 2h</b>, somando histórias, escolhas e prática no trabalho.</li><li>Monte o seu personagem e converse com a equipe.</li><li>Os cinco valores estão abertos: comece por onde quiser.</li><li>Não é prova. Você pode testar outros caminhos e ver o que acontece.</li></ul><form>${P?`<p>Participante: <b>${esc(P.nome)}</b></p>`:''}<button class="b" data-v="${E.ini?'mapa':'monta'}" type="button">${E.ini?'Continuar o treinamento':'Começar o treinamento'}</button></form><p class="nota">Personagens e situações fictícios, criados para este treinamento.</p></div><div class="f" role="img" aria-label="Foto da Oficina Muda" style="background-image:url(img/flor.webp)"></div></div>`);
+const CB=[['curto','Curto'],['cachos','Cachos'],['black','Black power'],['trancas','Tranças'],['liso','Liso'],['longo','Longo'],['coque','Coque'],['lenco','Lenço'],['careca','Calvo']];
+const monta=()=>{const a=E.av,f=(t,k,l,rot)=>`<fieldset><legend>${t}</legend><div class="bo">${l.map((v,i)=>`<button data-k="${k}" data-x="${v}" style="--k:${v}" aria-label="${rot} ${i+1}" aria-pressed="${a[k]===v}"></button>`).join('')}</div></fieldset>`;
+ app.innerHTML=`<div class="pg"><h1>Monte o seu personagem</h1><p>É ele que vai conversar com a equipe no seu lugar.</p><div class="mt"><div class="v"><svg viewBox="0 0 320 420" role="img" aria-label="Seu personagem">${gente(a)}</svg></div><div>${f('Pele','p',PELE,'Tom de pele')}<fieldset><legend>Cabelo</legend><div class="bo">${CB.map(c=>`<button class="tx" data-k="c" data-x="${c[0]}" aria-pressed="${a.c===c[0]}">${c[1]}</button>`).join('')}</div></fieldset>${f('Cor do cabelo','h',CAB,'Cor de cabelo')}${f('Roupa','r',ROUPA,'Cor da roupa')}<fieldset><legend>Detalhes</legend><div class="bo">${[['oc','Óculos'],['ba','Barba'],['bri','Brincos']].map(d=>`<button class="tx" data-d="${d[0]}" aria-pressed="${!!a[d[0]]}">${d[1]}</button>`).join('')}</div></fieldset></div></div><div class="ac"><button class="b" data-v="mapa">Pronto, vamos lá</button></div></div>`};
+const feito=v=>v.cenas.every((_,k)=>E.ok[v.id+k])&&E.pac[v.id]!==undefined;
+const mapa=()=>{E.ini=1;const n=VAL.filter(feito).length;if(n===5&&!E.fim)E.fim=new Date().toLocaleDateString('pt-BR');guarda();
+ ver(`<div class="pg"><h1>${n===5?'O seu painel está pronto':'O seu painel de valores'}</h1><p>${n?`Você já costurou <b>${n} de 5</b> retalhos.`:`${esc(nome)}, cada valor vivido vira um retalho colorido. Escolha por onde começar.`}</p><div class="pn">${VAL.map((v,i)=>{const d=v.cenas.filter((_,k)=>E.ok[v.id+k]).length;return`<button data-val="${i}" class="${feito(v)?'ok':''}" style="--k:${v.cor};--t:${v.tx}"><h3>${v.n}</h3><span>${feito(v)?'Costurado. Toque para rever':d?'Continue de onde parou':'2 histórias'}</span></button>`}).join('')}</div><div class="ac">${n===5?'<button class="b" data-v="fim">Ver a minha conclusão</button>':''}<button class="b s" data-v="monta">Mudar o personagem</button><button class="b s" data-casa>Página inicial</button></div></div>`)};
+let V=null,C=0,k=0,foi=[];
+const abreVal=i=>{V=VAL[i];C=V.cenas.findIndex((_,j)=>!E.ok[V.id+j]);if(C<0)C=feito(V)?0:-1;C<0?carta():contexto()};
+const cab=()=>`<p class="sel">${V.n}, história ${C+1} de ${V.cenas.length}</p>`;
+const contexto=()=>{k=-1;foi=[];const c=V.cenas[C];ver(`<div class="pg hi">${cab()}<h2>${c.t}</h2><div class="cena">${desenho(c,'','bom')}</div><div class="caixa sem"><div class="entra"><p>${c.ctx}</p></div></div><div class="ac"><button class="b" data-seg>Começar a conversa</button><button class="b s" data-v="mapa">Voltar ao painel</button></div></div>`)};
+const fala=()=>{scrollTo(0,0);const c=V.cenas[C],f=c.f[k],ult=k===c.f.length-1,pens=/^\(/.test(f[2]);app.innerHTML=`<div class="pg hi">${cab()}<h2>${c.t}</h2><div class="cena">${desenho(c,f[0],f[1],!pens)}</div><div aria-live="polite">${diz(c,f[0],f[2])}</div>${ult?`<div class="ops" role="group" aria-label="O que você faz?">${ordem(c).map(j=>`<button data-o="${j}">${esc(c.o[j][1].replace(/^\(|\)$/g,''))}</button>`).join('')}</div>`:`<div class="ac"><button class="b" data-seg>Continuar</button>${k?'<button class="b s" data-ant>Voltar</button>':''}</div>`}</div>`};
+/* a ordem das respostas muda de história para história */
+const ordem=c=>[[1,0,2],[2,1,0],[0,2,1],[2,0,1],[1,2,0]][(VAL.indexOf(V)*2+C)%5];
+const escolhe=j=>{const c=V.cenas[C],o=c.o[j];foi.push(j);const quem=c.elenco.includes(o[2])?o[2]:null,bom=o[0]==='b';if(bom){E.ok[V.id+C]=1;guarda()}
+ const cc=quem?c:{...c,elenco:[o[2]]};app.innerHTML=`<div class="pg hi">${cab()}<h2>${c.t}</h2><div class="cena">${desenho(cc,o[2],o[3],true)}</div><div aria-live="polite">${diz(cc,o[2],o[4])}<div class="ret r${o[0]}"><h3>${bom?'Esse é o jeito da Muda':o[0]==='m'?'Quase lá':'Veja o que aconteceu'}</h3><p><b>Você:</b> ${esc(o[1].replace(/^\(|\)$/g,''))}</p><p style="margin-top:6px">${o[5]}</p></div></div><div class="ac">${bom?`<button class="b" data-prox>${C<V.cenas.length-1?'Próxima história':'Ver o valor no dia a dia'}</button>${foi.length<3?'<button class="b s" data-volta>Testar outro caminho</button>':''}`:'<button class="b" data-volta>Tentar outro caminho</button>'}</div></div>`;const r=document.querySelector('.ret');scrollTo(0,0);if(r)r.scrollIntoView({block:'nearest',behavior:'smooth'})};
+const carta=()=>{const m=E.pac[V.id];ver(`<div class="pg"><div class="fx" style="--k:${V.cor};--t:${V.tx}"><h1>${V.n}</h1><p>${V.sig}</p></div><h2 style="margin-top:26px">No seu dia a dia</h2><div class="tres">${V.dia.map(d=>`<div><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join('')}</div><h2>Escolha o seu combinado</h2><p>O que você vai praticar nesta semana?</p><div class="ops">${V.pac.map((p,j)=>`<button data-p="${j}" ${m===j?'style="border-color:#5f7254;background:#e6eae2"':''}>${p}</button>`).join('')}</div><div class="ac"><button class="b s" data-v="mapa">Voltar ao painel</button></div></div>`)};
+const fim=()=>ver(`<div class="pg"><h1>Parabéns, ${esc(nome)}! Treinamento concluído</h1><div class="cena"><svg viewBox="0 0 1000 420" role="img" aria-label="Você e a equipe"><rect width="1000" height="420" fill="#fdf0d6"/>${VAL.map((v,j)=>`<rect x="${j*200}" width="200" height="420" fill="${v.cor}" opacity=".9"/><rect x="${j*200+12}" y="12" width="176" height="396" rx="10" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-dasharray="14 10"/>`).join('')}${[['celia',-10],['tiao',160],['yumi',520],['bia',690]].map(q=>`<g transform="translate(${q[1]} 60) scale(.92)">${gente(q[0])}</g>`).join('')}<g transform="translate(325 20)">${gente(E.av)}</g></svg></div><h2 style="margin-top:22px">Os seus cinco combinados</h2><ul class="reg">${VAL.map(v=>`<li><b>${v.n}:</b> ${(v.pac[E.pac[v.id]]+'.').replace('”.','”')}</li>`).join('')}</ul><p>Tire uma foto desta tela e mostre ao seu líder na próxima conversa. Este treinamento já conta para o certificado da <b>Trilha Cultura Muda</b>.</p><div class="ac"><button class="b" data-casa>Página inicial</button><button class="b s" data-v="mapa">Rever o painel</button></div><p class="cred">Criado e desenvolvido por Lucas Tinoco, RH Oficina Muda</p></div>`);
+const TELA={capa,monta,mapa,fim};
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.v)return d.v==='mapa'||d.v==='fim'?(guarda(),TELA[d.v]()):TELA[d.v]();if('casa'in d)return parent.postMessage({muda:'ct-valores',sair:1},'*');
+ if(d.k){E.av[d.k]=d.x;guarda();return monta()}if(d.d){E.av[d.d]=E.av[d.d]?0:1;guarda();return monta()}
+ if(d.val)return abreVal(+d.val);if('seg'in d){k++;return fala()}if('ant'in d){k--;return fala()}
+ if(d.o)return escolhe(+d.o);if('volta'in d){k=V.cenas[C].f.length-1;return fala()}
+ if('prox'in d){if(C<V.cenas.length-1){C++;return contexto()}return carta()}
+ if(d.p){E.pac[V.id]=+d.p;guarda();return VAL.every(feito)&&!E.fim?(mapa(),fim()):mapa()}});
+capa();
+}
+</script>
+</body>
+</html>
